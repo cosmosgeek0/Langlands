@@ -1,0 +1,2211 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathrm Q}
+\newcommand{\C}{\mathrm C}
+\newcommand{\R}{\mathrm R}
+\newcommand{\Z}{\mathrm Z}
+\newcommand{\F}{\mathrm F}
+\newcommand{\A}{\mathrm A}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\GSp}{\mathrm{GSp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\rec}{\operatorname{rec}}
+\newcommand{\BC}{\operatorname{BC}}
+\newcommand{\AI}{\operatorname{AI}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\WD}{\operatorname{WD}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\diag}{diag}
+\title{Automorphic realizations for an order-160 extension\\
+and transfers over {\normalsize\(S_4\)}-quartic fields}
+\author{\texttt{admin@cosmosgeek.org}\qquad
+\texttt{b321014@iiit-bh.ac.in}}
+\date{2 December 2026}
+\hypersetup{pdftitle={Automorphic realizations for an order-160 extension and transfers over S4-quartic fields},
+ pdfauthor={admin@cosmosgeek.org; b321014@iiit-bh.ac.in}}
+\renewcommand{\ttdefault}{\rmdefault}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(N\) be the splitting field over \(\Q\) of
+\(x^{10}+x^8+x^6-x^4-2x^2-1\).
+Its Galois group is \(C_2^4\rtimes D_5\), with \(D_5\) of order ten.
+We construct cuspidal automorphic realizations of its six irreducible
+degree-five representations and identify their complete local parameters,
+including those at \(2\) and \(47\). The construction combines Martin's
+symplectic Artin theorem over a quadratic field, cyclic descent, the
+exterior-square transfer, and Calegari's positive-quotient method.
+The necessary real-axis nonvanishing is proved by a common, reproducible
+integer certificate. This is a result for one specified extension, not
+a theorem for all extensions with this group.
+
+Separately, using Propositions 3.2 and 3.7 of Wang's
+31 October 2026 preprint as explicit inputs, we give transfers for
+\(S_4\)-quartic extensions, with an argument that identifies the
+ramified local parameters. We also give a corrected elementary proof of
+the relevant positive monomial obstruction for binary icosahedral
+characters, attributing that obstruction to Booker.
+No assertion of general global functoriality, or of the automorphy of
+the even conductor-\(1951\) representation, is made.
+\end{abstract}
+\tableofcontents
+\section{Statements, conventions, and contribution}
+\label{sec:scope}
+For a number field \(F\), write \(W_F\) for its Weil group. At a finite
+place \(v\), a local parameter means the full Frobenius-semisimple
+Weil--Deligne representation, equivalently its representation of
+\(W_{F_v}\times\SL_2(\C)\). At an infinite place it means the usual
+Weil-group parameter. The normalization of \(\rec_v\) is the one
+preserving local standard \(L\)- and epsilon factors. A representation
+with finite image has zero monodromy. We call an automorphic realization
+\emph{strong} when these parameters agree at every place. This convention
+is stronger than the customary name \emph{strong Artin conjecture},
+which often denotes agreement outside a finite set.
+
+\begin{theorem}[The explicit order-\(160\) extension]
+\label{thm:160}
+Put
+\[
+ f_0(X)=X^5+X^4+X^3-X^2-2X-1,\qquad
+ N=\text{the splitting field of }f_0(X^2)\text{ over }\Q .
+\]
+Every irreducible complex representation \(\rho\) of
+\(\Gal(N/\Q)\) has a unique cuspidal automorphic realization
+\(\pi_\rho\) on \(\GL_{\dim\rho}(\A_\Q)\) satisfying
+\[
+              \rec_v(\pi_{\rho,v})\simeq \rho|_{W_{\Q_v}}
+              \quad\text{at every place }v .
+\]
+All these local components are tempered.
+There are six faithful irreducible degree-five representations.
+They are \(W_0,W_1,W_2\) of determinant one and their twists by
+\(\eta=\eta_{\Q(\sqrt{-47})/\Q}\). Their conductors are respectively
+\[
+                  2^{10}47^2,\qquad 2^{10}47^3.
+\]
+Their archimedean parameters are respectively
+\(1^{\oplus3}\oplus\sgn^{\oplus2}\) and
+\(1^{\oplus2}\oplus\sgn^{\oplus3}\). The complete ramified finite
+parameters are specified in Section~\ref{sec:arithmetic}.
+\end{theorem}
+
+The main point is existence of the six global cusps, not just an
+identity which could verify a previously supplied cusp. The inducing
+quintic field is nonnormal and has no intermediate field.
+If \(A=C_2^4\), the inducing subgroup \(A\rtimes C_2\) has prime index
+five in \(A\rtimes D_5\) and is not normal. It cannot be subnormal:
+a proper subnormal chain from a prime-index subgroup has only one
+nontrivial step. Thus cyclic-tower automorphic induction cannot be
+applied directly to these inducing characters.
+
+This boundary is visible in the literature. Wong's
+Theorem 1.2 and Section 5.4 explicitly leave the group
+\(\mathrm{SmallGroup}(160,234)\) among the exceptional solvable
+groups~\cite{Wong2018}. Martin's established theorem applies to the
+projective group \(C_2^4\rtimes C_5\)~\cite{Martin2003};
+his thesis treats the \(D_5\) enlargement using an additional
+nonnormal quintic base-change hypothesis~\cite[Section 6.2]{Martin2004}.
+We do not prove that hypothesis or the automorphy of the
+four-dimensional spin representation over \(\Q\).
+The method follows Calegari's descent and positive-quotient
+argument~\cite{Calegari2013}. The specific arithmetic example, the
+common exact certificate, and the recovery of these six complete
+local parameters constitute the bounded contribution asserted here.
+The reviewed sources do not establish a general theorem covering
+this example; this is not a claim of an exhaustive priority search.
+
+The separate quartic result is stated precisely in
+Section~\ref{sec:quartic}. Its dependency on Wang's
+preprint~\cite{Wang2026} is part of the statement. It is a deduction
+from stated results of that preprint, rather than a replacement proof
+of them. The positive character obstruction in
+Section~\ref{sec:character} is prior work of Booker~\cite{Booker2006};
+we supply a small multiplicity correction in its elementary proof,
+not a novelty claim for the obstruction.
+
+The motivating universal target~\cite{MathDB} ranges over all number
+fields, quasi-split connected reductive groups, continuous
+\(L\)-homomorphisms over the Galois group which are algebraic on
+the dual groups, and automorphic sources,
+and asks for a single automorphic target with the prescribed
+semisimple conjugacy classes outside finitely many places. Neither
+Theorem~\ref{thm:160} nor the quartic deduction supplies that
+universal existence theorem.
+
+% Arithmetic fragment for the order-160 construction.
+% Original research record remains unchanged.  This fragment proves arithmetic
+% statements only; automorphic existence is a separate argument.
+% Companion exact certificate: order160_arithmetic_check.py (standard library).
+
+\section{The explicit order-160 extension and its six degree-five representations}
+\label{sec:order160-arithmetic}\label{sec:arithmetic}
+
+Put
+\begin{align*}
+ f_0(X)&=X^5+X^4+X^3-X^2-2X-1,\\
+ f_1(X)&=X^5-X^4+2X^3-3X^2+3X-1,\\
+ f_2(X)&=X^5-X^3-2X^2-2X-1.
+\end{align*}
+Let $E=\mathrm Q(\alpha)$, where $f_0(\alpha)=0$, let $H$ be the
+normal closure of $E$, and let $N$ be the splitting field of $f_0(X^2)$.
+Throughout this section $D_5$ denotes the dihedral group of order ten.
+We prove
+\begin{align*}
+ \operatorname{Gal}(H/\mathrm Q)&=D_5,\qquad
+ D=H^{C_5}=\mathrm Q(\sqrt{-47}),\\
+ \operatorname{Gal}(N/\mathrm Q)&=A\rtimes D_5,\qquad
+ A=\{(a_i)\in\mathrm F_2^5:\textstyle\sum_i a_i=0\}.
+\end{align*}
+We identify the six irreducible degree-five representations of the latter
+group and all of their ramified local parameters.  These assertions concern
+this specified extension; no assertion about arbitrary extensions with the
+same group, or about automorphic existence, is implicit here.
+
+\subsection{A resolvent proof of the quintic Galois group}
+
+Modulo two, $f_0$ has no root and its remainder on division by
+$X^2+X+1$ is $X$.  A reducible quintic without a linear factor has a
+quadratic factor, so $f_0$ is irreducible.  Its discriminant is $47^2$.
+Moreover, $f_0$ has exactly one real root, and that root is positive:
+Descartes' rule gives exactly one positive root, while, for $t\geq0$,
+\[
+ f_0(-t)=-t^3(t^2-t+1)-(t-1)^2<0.
+\]
+
+Here is an explicit sextic resolvent, included to avoid a reliance on a
+Galois-group database.  Index five independent variables by
+$\mathrm F_5$ and set
+\[
+ F(X_0,\ldots,X_4)
+ =\sum_{i\in\mathrm F_5}X_i^2
+       (X_{i-1}X_{i+1}+X_{i-2}X_{i+2}).
+\]
+Its stabilizer in $S_5$ is $\operatorname{AGL}_1(\mathrm F_5)$, of
+order twenty.  Indeed, its monomials record precisely the midpoint
+relations $j+k=2i$ with $j\ne k$.  Affine maps preserve these relations.
+After an affine normalization, a preserving permutation fixes $0,1$;
+the midpoint relations then force it to fix $4,2,3$, in that order.
+There are consequently six distinct orbit polynomials $F_1,\ldots,F_6$.
+If $\alpha_0,\ldots,\alpha_4$ are the roots of $f_0$, direct symmetric
+expansion gives
+\begin{align}
+ \prod_{j=1}^6\bigl(Y-F_j(\alpha_0,\ldots,\alpha_4)\bigr)
+ &=Y^6-14Y^5+71Y^4-117Y^3-138Y^2-1802Y+10835\notag\\
+ &=(Y-5)(Y^5-9Y^4+26Y^3+13Y^2-73Y-2167).
+ \label{eq:order160-resolvent}
+\end{align}
+The quintic factor takes the value $-1457$ at $5$.  Thus exactly one of
+the six orbit values equals the rational number $5$, and the Galois
+group fixes that orbit polynomial.  It is contained in a conjugate of
+$\operatorname{AGL}_1(\mathrm F_5)$.  The square discriminant puts it
+in $A_5$, whose intersection with this affine group is $D_5$.
+Irreducibility supplies a subgroup of order divisible by five, and
+complex conjugation is a nonidentity involution, since the signature
+is $(1,2)$.  The group is therefore $D_5$.
+
+For completeness, equation~\eqref{eq:order160-resolvent} has the following
+short exact expansion procedure.  Form the orbit of $F$ under the 120
+permutations, using sparse integer polynomials in five variables, and
+multiply the six factors $Y-F_j$.  Every coefficient is symmetric.
+For such a coefficient, repeatedly take its leading lexicographic
+monomial $cX_0^{a_1}\cdots X_4^{a_5}$, where
+$a_1\geq\cdots\geq a_5$, and subtract
+\[
+ c\,e_1^{a_1-a_2}e_2^{a_2-a_3}e_3^{a_3-a_4}
+          e_4^{a_4-a_5}e_5^{a_5}.
+\]
+Accumulate the value of this expression at
+$(e_1,e_2,e_3,e_4,e_5)=(-1,1,1,-2,1)$.
+The resulting descending coefficient list is
+\[
+ (1,-14,71,-117,-138,-1802,10835).
+\]
+Each subtraction strictly reduces the leading monomial, so this is an
+exact finite verification.  The companion standard-library program
+\texttt{order160\_arithmetic\_check.py} implements this procedure; it
+also checks the other polynomial identities used below.  Its SHA-256 is
+\begin{center}\small\ttfamily
+4dc4828e74af7fc62efac3d0271f7411eb8487dab2d8d0073c4875532988a33b.
+\end{center}
+
+\subsection{The Hilbert class field and the ideal-counting sieve}
+
+The index $[\mathcal O_E:\mathrm Z[\alpha]]$ is either $1$ or $47$.
+The latter would give field discriminant $1$, contrary to the
+Minkowski discriminant bound
+\[
+ \sqrt{|d_E|}\ \geq\ \frac{5^5}{5!}\left(\frac\pi4\right)^2>1.
+\]
+Thus $d_E=47^2$.  The extension $H/\mathrm Q$ is unramified away
+from $47$ at finite places, and its inertia at $47$ is tame.  In the
+degree-five permutation action, the tame discriminant exponent is
+five minus the number of inertia orbits.  Exponent two means that
+inertia is a reflection, with cycle type $(1)(2)(2)$; an inertia
+group of order five would have exponent four.
+
+The quadratic subfield $D=H^{C_5}$ is imaginary, because complex
+conjugation is a reflection, and is unramified at every finite prime
+other than $47$.  Classification of quadratic discriminants therefore
+gives $D=\mathrm Q(\sqrt{-47})$.  Reflection inertia meets $C_5$
+trivially, so the cyclic quintic extension $H/D$ is everywhere
+unramified.  The reduced positive binary quadratic forms of
+discriminant $-47$ are exactly
+\[
+ (1,1,12),\quad (2,1,6),\quad(2,-1,6),\quad
+ (3,1,4),\quad(3,-1,4).
+\]
+Completeness follows from the reduction bound
+$a\leq\sqrt{47/3}<4$.  The class group of $D$ consequently has
+order five.  Class field theory now identifies $H$ with its Hilbert
+class field.
+
+Let $b_n$ count integral ideals of $E$ of odd norm $n$, and set $b_n=0$
+for even $n$.  The local residue-degree lists for this counting
+function are, for odd primes $p$,
+\[
+\begin{array}{c|c}
+ \text{condition}&\text{residue degrees in }E\\ \hline
+ p=47 &(1,1,1)\\
+ p\ne47,\ \left(\frac{-47}{p}\right)=-1 &(1,2,2)\\
+ p\ne47,\ \left(\frac{-47}{p}\right)=1,
+ \quad p=(x^2+47y^2)/4,\ x\equiv y\pmod2 &(1,1,1,1,1)\\
+ \text{all remaining odd primes}&(5).
+\end{array}
+\]
+To justify the two split cases, a prime of $D$ splits in its Hilbert
+class field precisely when its ideal class is principal.  A prime of
+norm $p$ is principal precisely when $p$ is the norm of an algebraic
+integer $(x+y\sqrt{-47})/2$, giving the displayed equation.  A
+nontrivial Frobenius in $\operatorname{Gal}(H/D)=C_5$ is a five-cycle;
+outside $C_5$, it is a reflection.  At $47$ the residue degrees follow
+from the factorization displayed below, since the integral index is
+one.  These facts prove the Euler product used by the ideal sieve:
+\[
+ \sum_{n\geq1}b_n n^{-s}
+   =\prod_{p\text{ odd}}\ \prod_{d\in\mathcal D_p}(1-p^{-ds})^{-1},
+ \qquad \Re(s)>1,
+\]
+where $\mathcal D_p$ is the corresponding list in the table.
+The coefficient computation can equivalently use
+$\deg\gcd(f_0,X^p-X)$ at $p\ne2,47$: the values $5,1,0$ distinguish
+the three unramified factorization types.  Thus the class-field sieve
+has an independent elementary finite-field implementation.
+
+\subsection{The full Kummer kernel}
+
+The roots $\alpha_i$ are units and $\prod_i\alpha_i=1$.
+Choose square roots $z_i$ with $\prod_i z_i=1$.
+The extension $N/H$ has an elementary abelian sign kernel contained
+in the even-sign space $A$, and the whole Galois group is contained
+in $A\rtimes D_5$.
+
+This kernel is nontrivial.  At the degree-one prime of $E$ over $5$
+specified by $\alpha\equiv3\pmod5$, the residue of $\alpha$ is a
+nonsquare, so $\alpha$ is not a square in $E$.  The quadratic field
+$E(\sqrt\alpha)$ has a real embedding because the unique real
+conjugate of $\alpha$ is positive.  In contrast, $H$ is totally
+imaginary.  Since $[H:E]=2$, the field $E(\sqrt\alpha)$ cannot be
+contained in $H$.  Thus some root remains nonsquare in $H$.
+
+A five-cycle acts irreducibly on $A$: its characteristic polynomial
+on this four-dimensional augmentation module is
+$X^4+X^3+X^2+X+1$, irreducible over $\mathrm F_2$ since the order of
+$2$ modulo $5$ is four.  The nonzero sign kernel is invariant under
+this action and hence equals $A$.  Its order is sixteen; because the
+image in $D_5$ is surjective, the order of the full group is 160.
+The containment in the even signed permutation group of the same
+order proves that it is precisely $A\rtimes D_5$.
+
+\subsection{The six irreducible monomial representations}
+
+Index the roots cyclically, and define five-element sets of formal
+square-root monomials
+\[
+ \{z_i\},\qquad \{z_i z_{i+1}\},\qquad \{z_i z_{i+2}\}
+ \quad(i\in\mathrm F_5).
+\]
+Here ``formal'' means that the five displayed elements label the
+basis lines of a five-dimensional complex representation; their
+permutation and sign rules come from the actual Galois action.
+These rules define representations $W_0,W_1,W_2$.  Each has
+determinant one: all $D_5$ permutations of the five lines are even,
+and the product of the five signs is one in each set.
+
+The character group $A^*$ is
+$\mathrm F_2^5/\langle(1,1,1,1,1)\rangle$.  Its fifteen nonzero
+elements consist of singleton, adjacent-pair and diagonal-pair
+weights, in three $D_5$-orbits of length five.  Each weight has a
+reflection stabilizer.  It extends to
+$J=A\rtimes C_2$ in precisely two ways; inducing either extension
+to $A\rtimes D_5$ is irreducible, because the five restrictions to
+$A$ are distinct and form one orbit.  The extensions differ by
+the nontrivial character of $D_5/C_5$, which is the quadratic
+character $\eta=\eta_{D/\mathrm Q}$.  Thus the six degree-five
+irreducibles are exactly
+\[
+ W_0,W_1,W_2,\qquad W_0\otimes\eta,
+ W_1\otimes\eta,W_2\otimes\eta.
+\]
+Each is faithful: the weights in a nonzero orbit span $A^*$, and
+$D_5$ acts faithfully on its five weight lines.  The sum of squared
+dimensions of these six representations is $150$; the remaining
+$10$ is supplied by the two one-dimensional and two
+two-dimensional irreducibles of the quotient $D_5$.
+
+The polynomial for the ten pair-products of the roots is
+\begin{align*}
+ \prod_{i<j}(Y-\alpha_i\alpha_j)
+ &=Y^{10}-Y^9+Y^8-4Y^7+Y^6-Y^5-Y^3-Y^2-Y+1\\
+ &=f_1(Y)f_2(Y).
+\end{align*}
+Choose the cyclic ordering so that reduction at $2$ sends
+$\alpha_i$ to $\bar\alpha^{2^i}$.  Modulo $f_0$ and $2$ one has
+$f_1(X^3)=0$ and $f_2(X^5)=0$, and $f_1,f_2$ have distinct
+irreducible reductions.  Thus the adjacent products have polynomial
+$f_1$ and the diagonal products have polynomial $f_2$.
+Each representation $W_j$ is consequently induced from the
+quadratic character of the corresponding quintic field
+$E_j=\mathrm Q(\beta_j)$ attached to
+$E_j(\sqrt{\beta_j})/E_j$, where
+\[
+ \beta_0=\alpha_0,\qquad
+ \beta_1=\alpha_0\alpha_1,\qquad
+ \beta_2=\alpha_0\alpha_2.
+\]
+The fields $E_j$ are conjugate subfields of $H$, as all reflection
+subgroups of $D_5$ are conjugate.  These are inductions from an
+index-five subgroup $A\rtimes C_2$ which is not normal, or even
+subnormal: a subnormal subgroup of prime index would be normal,
+whereas its image $C_2$ in $D_5$ is not normal.  In particular, this
+description is not an application of successive cyclic automorphic
+inductions along a field tower.
+
+\subsection{The parameter at two}
+
+Let $K/\mathrm Q_2$ be the unramified quintic generated by a root
+$\alpha$ of $f_0$, and let $\sigma$ be its arithmetic Frobenius.
+The local splitting field of $f_0$ is $K$.  Put
+\[
+ \beta_0=\alpha,\qquad \beta_1=\alpha\sigma(\alpha),\qquad
+ \beta_2=\alpha\sigma^2(\alpha),
+\]
+and let $\theta_j$ be the quadratic character of $W_K$ defined by
+$K(\sqrt{\beta_j})/K$.  The complete local Artin parameters are
+\begin{equation}
+ \left.W_j\right|_{W_{\mathrm Q_2}}
+   =\operatorname{Ind}_{W_K}^{W_{\mathrm Q_2}}\theta_j,
+ \qquad N_{\mathrm{mon}}=0.
+ \label{eq:order160-at-two}
+\end{equation}
+
+To check the ramification, reduction in $(\mathrm Z/4\mathrm Z)[X]/(f_0)$
+gives
+\[
+ X^{32}-X=2X^4+2X^2\ne0.
+\]
+The unique residue square root of $\alpha$ is
+$\bar\alpha^{16}$, and the square modulo four of a lift depends
+only on that lift modulo two.  Hence $\alpha$ is not a square
+modulo four.  An unramified quadratic extension of an unramified
+dyadic field is obtained from an irreducible residue
+Artin--Schreier polynomial; completing the square shows that its
+unit square class is represented by $1+4b$.  The class of
+$\alpha$ therefore defines a ramified extension.
+
+Local inertia is a nonzero $C_5$-stable subgroup of $A$, so it is
+all of $A$.  Consequently every nonzero weight character
+$\theta_j$ is ramified.  As $\beta_j$ is a unit, the quadratic
+order generated by $\sqrt{\beta_j}$ has discriminant $4\beta_j$,
+so $a(\theta_j)\leq2$.  A ramified quadratic character cannot
+have conductor one, since the residue unit group has order
+$31$ and thus has no quotient of order two.  Therefore
+\[
+ a(\theta_j)=2,\qquad a_2(W_j)=10,\qquad L_2(s,W_j)=1.
+\]
+All three parameters have inertia $A$, and a Frobenius element
+cycles their five distinct weight lines.  As optional separate
+polynomial checks, the remainders of $X^{32}-X$ modulo $(4,f_j)$,
+for $j=0,1,2$, are respectively
+\[
+ 2X^4+2X^2,\qquad 2X^2+2X,\qquad 2X^4+2X^2+2.
+\]
+Since $-47\equiv1\pmod8$, the quadratic field $D$ splits at $2$.
+Thus $\eta_2=1$ and the three partners have identical parameters
+at this place.  Equation~\eqref{eq:order160-at-two}, rather than
+an Euler factor alone, specifies the full local representation.
+
+\subsection{The parameter at forty-seven}
+
+The exact factorizations modulo $47$ are
+\begin{align*}
+ f_0(X)&=(X-2)(X+6)^2(X+19)^2,\\
+ f_1(X)&=(X+15)(X+12)^2(X-20)^2,\\
+ f_2(X)&=(X+11)(X-20)^2(X-9)^2.
+\end{align*}
+All three polynomial discriminants are $47^2$.
+The decomposition group in $H$ is a reflection subgroup:
+it contains inertia $C_2$ as a normal subgroup, and the normalizer
+of that subgroup in $D_5$ is itself.  Hence
+$H_w=D_{47}=\mathrm Q_{47}(\sqrt{-47})$ and its residue field is
+$\mathrm F_{47}$.
+
+Choose the reflection $r:i\mapsto-i$, and label its fixed root
+by $\alpha_0\equiv2$.  The adjacent-product polynomial $f_1$
+fixes the labeling of the remaining pairs:
+\[
+ \alpha_{\pm1}\equiv41,\qquad\alpha_{\pm2}\equiv28
+ \pmod w.
+\]
+Indeed the fixed adjacent product is then
+$28^2\equiv32$, the simple root of $f_1$, whereas interchanging
+the two pairs would give $41^2\equiv36$, the simple root of
+$f_2$.  In $\mathrm F_{47}$ the quadratic signs of
+$2,41,28$ are $+,-,+$.  A unit in $H_w$ is a square if and only
+if its residue is a square, so the local Kummer extension is
+exactly the unramified quadratic extension of $H_w$.  More
+explicitly,
+\[
+ N_w=\mathrm Q_{47}(\sqrt{-47},\sqrt{41}),\qquad
+ \operatorname{Gal}(N_w/\mathrm Q_{47})\simeq C_2\times C_2.
+\]
+Choose square roots with product one so that $r(z_i)=z_{-i}$.
+The unramified quadratic generator $u$, fixing $D_{47}$, has
+signs
+\[
+ (u(z_0)/z_0,\ldots,u(z_4)/z_4)=(+,-,+,+,-).
+\]
+
+Write $\eta$ also for the local ramified quadratic character of
+$D_{47}/\mathrm Q_{47}$, and let $\nu$ be the unramified
+quadratic character.  Thus
+$\eta(r)=-1,\eta(u)=1,\nu(r)=1,\nu(u)=-1$.
+With local reciprocity normalized on the uniformizer $47$,
+$\eta(47)=1$ and $\nu(47)=-1$; the first equality follows from
+$47=\operatorname{Norm}_{D_{47}/\mathrm Q_{47}}(\sqrt{-47})$.
+Acting on the three bases gives
+\begin{equation}
+\begin{array}{c|c}
+ \text{representation}&\text{complete }W_{\mathrm Q_{47}}
+                                  \text{ representation}\\ \hline
+ W_0&1^{\oplus2}\oplus\nu\oplus\eta\oplus\eta\nu\\
+ W_1&1\oplus\nu^{\oplus2}\oplus(\eta\nu)^{\oplus2}\\
+ W_2&1^{\oplus2}\oplus\nu\oplus\eta\oplus\eta\nu.
+\end{array}
+\label{eq:order160-at-fortyseven}
+\end{equation}
+Here $N_{\mathrm{mon}}=0$.  To see the multiplicities directly,
+the vertex basis consists of one fixed line and two transposed
+pairs.  The unramified signs on the pairs are respectively
+$-$ and $+$; a pair with sign $\varepsilon$ contributes the
+characters with $r$-signs $+$ and $-$ and common $u$-sign
+$\varepsilon$.  On adjacent pairs, $r$ acts by
+$i\mapsto-i-1$, with fixed index $2$ and two transposed pairs,
+both having $u$-sign $-$.  On diagonal pairs, it acts by
+$i\mapsto-i-2$, with fixed index $4$ and pairs of signs $+$
+and $-$.  All fixed lines have sign $+$.  This proves the table.
+
+The three partners are obtained by tensoring this table by
+$\eta$.  Inertia has two negative eigenvalues on every $W_j$
+and three on every partner.  Therefore
+\[
+ a_{47}(W_j)=2,\qquad a_{47}(W_j\otimes\eta)=3.
+\]
+For clarity, their standard factors, with $T=47^{-s}$, are
+\[
+\begin{array}{c|c}
+ W_0,W_2&((1-T)^2(1+T))^{-1}\\
+ W_1&((1-T)(1+T)^2)^{-1}\\
+ W_0\eta,W_2\eta&(1-T^2)^{-1}\\
+ W_1\eta&(1+T)^{-2}.
+\end{array}
+\]
+The parameter table, including its inertia characters, is stronger
+than this list of factors.
+
+\subsection{Infinity and the global conductors}
+
+At the unique real embedding of $E$ the root $\alpha$ is positive.
+Choose its square root real, and choose square roots of conjugate
+complex roots in conjugate pairs.  Adjusting the real square root
+if necessary makes their product one.  Complex conjugation then
+acts as a pure reflection on the five $z_i$, hence also on each
+of the two five-element sets of pair monomials.  Each action has
+one fixed line and two transpositions.  Thus
+\[
+ W_{j,\infty}=1^{\oplus3}\oplus\operatorname{sgn}^{\oplus2},
+ \qquad
+ (W_j\otimes\eta)_\infty
+       =1^{\oplus2}\oplus\operatorname{sgn}^{\oplus3}.
+\]
+At odd primes different from $47$, $H$ is unramified and adjoining
+square roots of units is unramified, so $N$ is unramified there.
+Combining the preceding local computations gives the exact finite
+Artin conductors
+\[
+ Q(W_j)=2^{10}47^2=2262016,\qquad
+ Q(W_j\otimes\eta)=2^{10}47^3=106314752
+ \qquad(j=0,1,2).
+\]
+All local monodromy operators vanish, since these are finite-image
+Artin representations.  If an automorphic representation is shown
+elsewhere to have these Artin parameters at every place, these are
+its local parameters and conductors; the arithmetic calculations
+alone do not supply that automorphic existence or compatibility.
+\section{Constructing a degree-five cusp}
+\label{sec:candidate}
+Fix one of \(W=W_0,W_1,W_2\). Write \(H\) for the splitting field
+of \(f_0\), \(D=\Q(\sqrt{-47})\), and \(\eta=\eta_{D/\Q}\).
+The arithmetic assertions used here are proved in
+Section~\ref{sec:arithmetic}. In particular, \(W\) is orthogonal of
+determinant one, and \(W|_{G_D}\) is induced from five distinct
+characters in the cyclic extension \(H/D\).
+
+\subsection{The published automorphic inputs}
+Cyclic base change, descent, its cuspidal fibers, and cyclic
+automorphic induction are those of Arthur--Clozel~\cite{AC1989}.
+Compatibility with full local parameters uses
+Harris--Taylor~\cite[Lemma VII.2.6]{HT2001}.
+Martin's theorem is used only for finite symplectic representations
+with projective image \(C_2^4\rtimes C_5\), over
+\(D\)~\cite[Theorem 1]{Martin2003}.
+Kim's exterior-square theorem supplies an isobaric automorphic
+representation on \(\GL_6\) for a cusp on
+\(\GL_4\)~\cite[Theorem A]{Kim2003}; only compatibility at good
+places is needed in constructing the candidate. Strong multiplicity
+one, the standard cuspidal \(L\)-function theorem, and the
+Rankin--Selberg pole theorem are used in their general-linear
+forms~\cite{JPSS1983}.
+
+\begin{lemma}[The candidate]\label{lem:candidate}
+There exists a unitary cuspidal representation \(\Pi\) of
+\(\GL_5(\A_\Q)\), self-dual with central character one, such that
+\(\BC_{D/\Q}\Pi\) is the cyclic cuspidal induction realizing \(W|_{G_D}\).
+Its good local parameters agree with \(W\) at split primes;
+their squared eigenvalue multisets agree at inert primes.
+\end{lemma}
+\begin{proof}
+The exact sequence
+\[
+  1\longrightarrow\C^\times\longrightarrow\GSp_4(\C)
+     \longrightarrow\SO_5(\C)\longrightarrow1
+\]
+and Tate's lifting theorem give a finite-image lift \(R\) of \(W\);
+see \cite[Theorem 2.1.1]{Patrikis2016}.
+The theorem is applied to a projective complex representation of the
+absolute Galois group, not to a presumed splitting of a central
+extension of the finite group. A continuous lift has finite image.
+Let \(\mu\) denote its similitude character.
+
+The representation \(R|_{G_D}\) is irreducible. Indeed, inverse
+images of the even sign changes on five coordinates contain,
+up to scalars, the even Clifford monomials. They span
+\(\operatorname{Cl}^0_5(\C)\simeq M_4(\C)\) on the spin module.
+The projective image over \(D\) is \(C_2^4\rtimes C_5\).
+Martin's theorem therefore gives a cusp \(\Sigma_D\) realizing
+\(R|_{G_D}\) outside finitely many places. Conjugating by
+\(\Gal(D/\Q)\) leaves its good parameters unchanged, so strong
+multiplicity one makes it invariant. Cyclic descent gives a
+cuspidal \(\Sigma\) on \(\GL_4(\A_\Q)\) with
+\(\BC_{D/\Q}\Sigma=\Sigma_D\).
+
+At good places every Satake eigenvalue of \(\Sigma\) has absolute
+value one: at split primes it is an eigenvalue of \(R\), and at
+inert primes its square is such an eigenvalue. Moreover,
+\(\omega_\Sigma/\det R\) has trivial quadratic base change,
+so it is \(1\) or \(\eta\). Thus \(\omega_\Sigma\) is finite
+and the cusp \(\Sigma\) is unitary, as required by Kim's
+theorem. Put
+\(\Xi=\wedge^2\Sigma\), using Kim's transfer. Its base change has
+the good parameters
+\[
+                     \mu_D\oplus\mu_D W|_{G_D}.
+\]
+The second summand has a cuspidal realization on \(\GL_5(\A_D)\)
+by cyclic induction from \(H/D\), since its five inducing
+characters are distinct. Isobaric strong multiplicity one
+identifies \(\BC_{D/\Q}\Xi\) with this \(1+5\) decomposition.
+
+Under quadratic base change a cuspidal summand either stays cuspidal
+or splits into two cuspidal summands of equal degree. No such
+split pair occurs in the \(1+5\) decomposition. Thus
+\[
+                     \Xi=\mu_\Sigma\boxplus\Omega,
+\]
+where \(\mu_\Sigma\) is a character and \(\Omega\) is a cusp of
+degree five. These constituents are unitary. To see this, write
+a constituent as a unitary cusp times a real norm power; the
+absolute value of its central character at a good prime is the
+product of a subset of the unit-modulus Satake roots. This
+forces that real power to be zero.
+
+Exterior-square duality and multiplicity one give
+\[
+  \Xi^\vee=\Xi\otimes\omega_\Sigma^{-1},\qquad
+  \omega_\Sigma=\mu_\Sigma^2,\qquad
+  \Omega^\vee=\Omega\otimes\mu_\Sigma^{-2}.
+\]
+The second equality follows by identifying the unique
+one-dimensional summands. Since
+\(\omega_\Xi=\omega_\Sigma^3=\mu_\Sigma^6\), also
+\(\omega_\Omega=\mu_\Sigma^5\).
+Hence
+\[
+                         \Pi=\Omega\otimes\mu_\Sigma^{-1}
+\]
+is self-dual with central character one.
+Finally \((\mu_\Sigma)_D=\mu_D\), so
+\(\mu_\Sigma/\mu\in\{1,\eta\}\).
+The good base change of \(\Pi\) is \(W|_{G_D}\).
+This identifies its global base change by strong multiplicity one.
+In particular, write its finite-place parameter in ordinary
+Weil--Deligne form \((r_v,N_v)\), with \(r_v\)
+Frobenius-semisimple. This \(r_v\) restricts to the finite Artin
+parameter over \(D\), by cyclic local compatibility. Its image
+is itself finite, since the restricting Weil subgroup has index
+at most two. The relation
+\(r_v(\Phi)N_vr_v(\Phi)^{-1}=q_v^{-1}N_v\) then forces
+\(N_v=0\): iterating by the finite order of \(r_v(\Phi)\)
+would otherwise give \(N_v=q_v^{-m}N_v\) for some \(m>0\).
+At infinity the restriction to \(W_\C\) is trivial.
+Thus the candidate already has finite local parameters.
+\end{proof}
+
+\subsection{Removing the first descent ambiguity}
+Enlarge a finite set \(S\) so that all these constructions have
+unramified good parameters outside \(S\). At an inert prime
+\(p\notin S\), the action of \(W(\operatorname{Frob}_p)\) on its
+five weight lines has one fixed line and two transpositions.
+Each transposition has eigenvalues either \(\{1,-1\}\) or
+\(\{i,-i\}\). If \(k\) counts the latter pairs, the determinant
+fixes the sign on the remaining line. The complete list is
+\begin{equation}\label{eq:spectra}
+\begin{array}{c|c|c}
+k& W(\operatorname{Frob}_p)&\text{other possibilities for }\Pi_p\\ \hline
+0&\{1,1,1,-1,-1\}
+ &\{1,1,1,1,1\},\ \{1,-1,-1,-1,-1\}\\
+1&\{1,-1,-1,i,-i\}&\{1,1,1,i,-i\}\\
+2&\{1,i,i,-i,-i\}&\text{none}.
+\end{array}
+\end{equation}
+Indeed, the squares prescribe the number of roots in \(\{i,-i\}\);
+self-duality pairs them equally, and determinant one requires
+an even number of the remaining roots to be \(-1\).
+
+\begin{lemma}[Fixing the global similitude]\label{lem:similitude}
+One has \(\mu_\Sigma=\mu\). After imposing this equality,
+the only possible incorrect good parameter is the \(k=1\)
+alternative in \eqref{eq:spectra}.
+\end{lemma}
+\begin{proof}
+Let \(\mathcal B\) denote the incorrect primes outside \(S\).
+For every odd positive integer \(m\), the squared traces of the
+candidate and desired parameter differ by at least eight at
+each incorrect prime; for even \(m\) they agree.
+These real traces also give the coefficients of the self
+Rankin--Selberg Euler logarithms. Thus
+\begin{equation}\label{eq:RSpositive}
+ \log\frac{L^S(s,\Pi\times\Pi^\vee)}{L^S(s,W\otimes W^\vee)}
+   =\sum_{p\notin S}\sum_{m\ge1}
+     \frac{|\tr(\Pi_p^m)|^2-|\tr(W_p^m)|^2}{m p^{ms}}
+\end{equation}
+has nonnegative coefficients. Both functions in the ratio
+have a simple pole at \(s=1\). For the denominator, Brauer
+induction and nonvanishing of nontrivial Hecke functions at
+\(1\) give pole order
+\(\dim\End_{\Gal(N/\Q)}W=1\).
+The ratio therefore has a finite nonzero limit at \(1\);
+in particular \(\sum_{p\in\mathcal B}p^{-1}<\infty\).
+
+A pure reflection in \(A\rtimes D_5\) has \(k=0\), and its
+Chebotarev set has positive density. It contains a correct
+prime outside \(S\). For the \(\SO_5\) class
+\(\{1,1,1,-1,-1\}\), the four normalized spin eigenvalues
+all have square \(-1\). Normalization means dividing their
+squares by the similitude. For example, rotation angles
+\(0,\pi\) give spin eigenvalues
+\(\exp(i(\pm0\pm\pi)/2)\).
+At the selected prime, the squared eigenvalues of \(\Sigma\)
+and \(R\) agree before normalization, by quadratic base change.
+Their normalized squares are all \(-1\), forcing
+\(\mu_\Sigma(p)=\mu(p)\).
+Since the global ratio was \(1\) or \(\eta\), it is \(1\).
+
+The pairing needed for this spin calculation is justified
+directly. The occurrence of \(\mu_\Sigma(p)\) in
+\(\wedge^2\Sigma_p\) supplies one pair of eigenvalues with that
+product. Its complementary pair has the same product because
+\(\det\Sigma_p=\mu_\Sigma(p)^2\). The resulting spin class
+maps to \(\Pi_p\).
+For the two competing \(k=0\) spectra in \eqref{eq:spectra},
+all normalized spin squares are instead \(+1\). They are
+now excluded at every good prime. The \(k=2\) row was
+already forced, leaving the \(k=1\) alternative.
+\end{proof}
+
+At every remaining incorrect prime the standard local quotient is
+\begin{equation}\label{eq:positive-factor}
+ \frac{L_p(s,\Pi)}{L_p(s,W)}
+       =\left(\frac{1+p^{-s}}{1-p^{-s}}\right)^2
+       =1+\sum_{m\ge1}4m\,p^{-ms}.
+\end{equation}
+This positivity is useful only after actual nonvanishing of
+the denominator has been supplied. We next prove that fact.
+\section{A common exact real-zero certificate}
+\label{sec:certificate}
+\begin{proposition}\label{prop:nonzero}
+For each \(j=0,1,2\), the completed Artin \(L\)-function of
+\(W_j\) is strictly positive on the real axis. In particular,
+\(L(s,W_j)\ne0\) for every real \(s>0\).
+\end{proposition}
+
+\subsection{Reduction to one positive-kernel inequality}
+Write \(W=\Ind_{G_E}^{G_\Q}\theta\) for the quadratic character
+of a quintic field \(E\) established in
+Section~\ref{sec:arithmetic}. Its completed \(L\)-function is
+entire. Its root number is \(+1\), since the completed quadratic
+Hecke function is the quotient of the completed Dedekind zeta
+functions of the quadratic extension and of \(E\). Let
+\[
+ L(s,W)=\sum_{n\ge1}a(n)n^{-s},\qquad
+ b_n=\#\{\mathfrak a\subset\mathcal O_E:
+                 N\mathfrak a=n,\quad n\text{ odd}\}.
+\]
+The arithmetic gives \(|a(n)|\le b_n\), \(a(1)=1\), and
+\(a(n)=0\) for even \(n\). All three quintic fields are
+isomorphic, so the same \(b_n\) works for all three \(W_j\).
+
+Set \(\Gamma_\R(s)=\pi^{-s/2}\Gamma(s/2)\) and
+\[
+ A_W=\frac{\sqrt{2^{10}47^2}}{4\pi^{5/2}}
+       =\frac{376}{\pi^{5/2}}<\frac{43}{2}=A_0.
+\]
+The last strict bound can be checked rationally:
+\(\pi>314159/100000\) and
+\((314159/100000)^5>(752/43)^2\).
+For example the indicated lower bound for \(\pi\) follows from
+Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\), using the alternating
+series through terms of indices \(9\) and \(8\), respectively.
+The gamma identity is
+\[
+ \Gamma_\R(s)^3\Gamma_\R(s+1)^2
+       =4(4\pi^{5/2})^{-s}\Gamma(s/2)\Gamma(s)^2.
+\]
+After removing the harmless positive constant \(4\), the
+completion is therefore
+\begin{equation}\label{eq:completion}
+       \Lambda_0(s)=A_W^s\Gamma(s/2)\Gamma(s)^2 L(s,W),
+       \qquad \Lambda_0(s)=\Lambda_0(1-s).
+\end{equation}
+For \(x>0\) define
+\begin{equation}\label{eq:kernel}
+ g(x)=2\int_{\R^2}
+       \exp\bigl(-e^u-e^v-x^2e^{-2u-2v}\bigr)\,du\,dv.
+\end{equation}
+Positive Fubini integration, first in \(x\), gives
+\begin{equation}\label{eq:mellin}
+       \int_0^\infty g(x)x^s\frac{dx}{x}
+                 =\Gamma(s/2)\Gamma(s)^2\qquad(\Re s>0).
+\end{equation}
+The logarithm of the integrand in \((u,v,\log x)\) is concave.
+Pr\'ekopa's marginal theorem~\cite[Theorem 6]{Prekopa1973}
+implies that \(y\mapsto g(e^y)\) is log-concave. For each
+\(n\ge1\), therefore, \(g(nx)/g(x)\) is nonincreasing in \(x\).
+It suffices to prove
+\begin{equation}\label{eq:single-inequality}
+                  \sum_{n\ge2}b_n g(n/A_0)<g(1/A_0).
+\end{equation}
+Indeed this gives, for every \(t\ge1\),
+\begin{equation}\label{eq:theta-positive}
+ \Theta(t)=\sum_{n\ge1}a(n)g(nt/A_W)
+   \ge g(t/A_W)-\sum_{n\ge2}b_n g(nt/A_W)>0.
+\end{equation}
+Mellin inversion of the entire function in
+\eqref{eq:completion}, shifting the contour using its gamma
+decay and functional equation, gives
+\(\Theta(t)=t^{-1}\Theta(1/t)\).
+The kernel decreases faster than every power at infinity;
+this transformation gives the corresponding decay at zero.
+Splitting its absolutely convergent Mellin integral at \(1\)
+now yields
+\begin{equation}\label{eq:positive-completion}
+            \Lambda_0(s)
+              =\int_1^\infty
+                  \Theta(t)(t^s+t^{1-s})\,\frac{dt}{t}>0
+                   \qquad(s\in\R).
+\end{equation}
+The proposition follows once \eqref{eq:single-inequality}
+is certified.
+
+\subsection{Finite bounds and omitted regions}
+The certificate in Appendix~\ref{app:code} uses only Python's
+standard library and exact integer or rational arithmetic.
+Here are the definitions and error estimates connecting it
+to \eqref{eq:single-inequality}.
+Put
+\[
+ r=\frac{65}{64},\quad h=\log r,\quad B=2^{32},\quad
+ I=\{-576,\ldots,255\},\quad X=10000.
+\]
+Then \(1/65<h<1/64\). For each integer \(a\), the program
+constructs integers
+\begin{equation}\label{eq:exp-enclosure}
+                 L_a\le B e^{-r^a}\le U_a.
+\end{equation}
+For \(r^a\ge32\), the interval \([0,1]\) suffices; for
+\(r^a\le B^{-1}\), the interval is \([B-1,B]\).
+Otherwise it encloses \(r^a\) between consecutive multiples
+of \(B^{-1}\) and uses odd and even Taylor polynomials of
+degrees \(201\) and \(200\). The integral remainder has the
+required sign for every positive argument; initially
+decreasing Taylor terms are not assumed.
+
+Let \(j_n\) be the unique integer satisfying
+\[
+                   r^{j_n}\le(n/A_0)^2<r^{j_n+1}.
+\]
+On each rectangle \([ih,(i+1)h]\times[jh,(j+1)h]\), the
+three exponential factors in \eqref{eq:kernel} give the
+lower sum for \(n=1\)
+\begin{equation}\label{eq:lower-grid}
+ D_*=\sum_{i,j\in I}
+           L_{i+1}L_{j+1}L_{j_1+1-2(i+j)}
+\end{equation}
+and the summed upper bound for \(2\le n\le X\)
+\begin{equation}\label{eq:upper-grid}
+ U_*=\sum_{2\le n\le X}b_n\sum_{i,j\in I}
+           U_iU_jU_{j_n-2(i+j+2)}.
+\end{equation}
+The integral bounds are \(2h^2D_*/B^3\) and
+\(2h^2U_*/B^3\). The certificate evaluates them by convolution:
+\begin{equation}\label{eq:exact-output}
+\begin{split}
+  \sum_{n\le X}b_n&=2807,\qquad
+       \#\{j_n:b_n\ne0,\ 2\le n\le X\}=442,\\
+  D_*&=912612437349674530720360729693998,\\
+  U_*&=856818822041326733799246473114234 .
+\end{split}
+\end{equation}
+Its exact integer comparisons imply
+\begin{equation}\label{eq:grid-bounds}
+          \frac{2D_*}{65^2 B^3}>5.452,\qquad
+          \frac{2U_*}{64^2 B^3}<5.281.
+\end{equation}
+These are rational inequalities, not floating-point outputs.
+
+Two explicit estimates cover the complement. From
+\(e^{-z}\le(3/e)^3z^{-3}\), applied to the last exponential
+in \eqref{eq:kernel}, one obtains
+\begin{equation}\label{eq:kernel-tail}
+                      g(x)\le
+            2(3/e)^3\Gamma(6)^2x^{-6}.
+\end{equation}
+Since \(\sum b_n n^{-2}\le\zeta_E(2)\le\zeta(2)^5\),
+the norm tail for \(n>X\) is at most
+\begin{equation}\label{eq:norm-tail}
+             2(3/e)^3\Gamma(6)^2A_0^6\zeta(2)^5X^{-4}
+                 <0.005.
+\end{equation}
+For the complement of the log-coordinate rectangle put
+\(L=r^{-576}\), \(H_0=r^{256}\).
+Using \(e^{-z}\le1/(ez)\), and the union bound for the
+two coordinates, gives a total majorant
+\begin{equation}\label{eq:rectangle-tail}
+ \frac4e A_0^2\zeta(2)^5
+             \left(\frac{L^2}{2}+(H_0+1)e^{-H_0}\right)
+                   <0.001.
+\end{equation}
+Here the one-coordinate integrals are bounded by
+\(\int_0^L a e^{-a}da\le L^2/2\) and
+\(\int_{H_0}^\infty a e^{-a}da=(H_0+1)e^{-H_0}\).
+The program verifies \eqref{eq:norm-tail} and
+\eqref{eq:rectangle-tail} with
+\[
+       \zeta(2)<242/147,\qquad e>65/24,\qquad H_0>52,
+\]
+and \((H_0+1)e^{-H_0}<53/2^{52}\).
+Thus the left side of \eqref{eq:single-inequality} is less
+than \(5.281+0.005+0.001=5.287\), while its right side exceeds
+\(5.452\). This proves Proposition~\ref{prop:nonzero}.
+\section{Cofinite agreement and all local parameters}
+\label{sec:upgrade}
+\begin{lemma}[Cofinite agreement]
+The candidate \(\Pi\) of Lemma~\ref{lem:candidate} agrees with
+\(W\) outside finitely many places.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:similitude} and \eqref{eq:positive-factor},
+for large real \(s\),
+\begin{equation}\label{eq:positive-product}
+ F(s)=\frac{L^S(s,\Pi)}{L^S(s,W)}
+       =\prod_{p\in\mathcal B}
+                     \left(\frac{1+p^{-s}}{1-p^{-s}}\right)^2
+\end{equation}
+is a Dirichlet series with nonnegative coefficients.
+Its denominator has no zero for positive real \(s\), by
+Proposition~\ref{prop:nonzero}; removing finitely many bounded
+Artin Euler factors does not change that fact.
+The numerator is entire after removal of finitely many local
+Euler factors. Hence \(F\) has no positive real pole.
+Landau's theorem for nonnegative Dirichlet series implies
+that its abscissa of convergence is at most zero.
+Monotone convergence of the positive finite Euler products
+identifies \eqref{eq:positive-product} for every real \(s>0\).
+
+The factors from any fixed \(m\) primes in \(\mathcal B\)
+have a pole of order \(2m\) as \(s\downarrow0\); all other
+factors are at least one. But \(F\) is meromorphic at zero,
+so its growth along this ray is bounded by \(C s^{-M}\)
+for one fixed integer \(M\).
+Thus \(2m\le M\), and \(\mathcal B\) is finite.
+\end{proof}
+The certificate is essential here. A positive real zero of
+the Artin denominator could be the Landau singularity;
+positivity of the Euler coefficients alone would not remove it.
+
+\begin{lemma}[Standard factors from the functional equation]
+\label{lem:standard}
+The finite standard local factors of \(\Pi\) and \(W\) agree
+at every prime. The same is true after twisting both by
+\(\eta\). Their archimedean parameters also agree.
+\end{lemma}
+\begin{proof}
+This is the standard-factor argument of
+Martin--Ramakrishnan~\cite[Appendix \(\alpha\), Proposition A.1]{Martin2004};
+we give its form over \(\Q\).
+The global base change of \(\Pi\) is the strong cyclic
+induction realizing \(W|_{G_D}\), by
+Lemma~\ref{lem:candidate} and strong multiplicity one.
+Cyclic induction and base change preserve full local
+parameters. Thus the parameter of \(\Pi\), restricted to
+each local Weil group of \(D\), is the restriction of \(W\).
+It has zero monodromy and finite Weil image, as justified at
+the end of Lemma~\ref{lem:candidate}. That justification
+also shows why the semisimple Weil compatibility in the
+cyclic local theorem suffices in this particular argument.
+
+Compare the completed standard functional equations of
+\(\Pi\) and \(W\). Their local quotients are trivial outside
+finitely many primes. At each remaining finite prime, their
+zeros and poles lie on \(\Re(s)=0\), because their Frobenius
+eigenvalues have absolute value one. A nonconstant quotient
+at \(p\) produces an infinite arithmetic progression of
+zeros or poles of imaginary period \(2\pi/\log p\).
+Progressions belonging to distinct primes meet at most
+once, as \(\log p/\log q\) is irrational. Finitely many
+other primes cannot cancel this progression.
+Gamma-factor singularities lie on the real axis, while
+the finite progressions on the reflected side of the
+functional equation lie on \(\Re(s)=1\). The epsilon
+quotient is a nonvanishing exponential. This is impossible.
+Every finite quotient is constant, hence one by its
+normalization at \(p^{-s}=0\).
+Apply the same argument to \(\Pi\otimes\eta\) and
+\(W\otimes\eta\).
+
+At infinity the restriction to \(W_\C\) is trivial, so
+\(\Pi_\infty\) has a sum of sign parameters.
+If \(a\) is its plus multiplicity, the gamma quotient is
+\[
+              \left(\frac{\Gamma_\R(s)}
+                               {\Gamma_\R(s+1)}\right)^{a-3}.
+\]
+After the finite factors are removed, the functional
+equation forces its order at zero to equal that of the
+reflected quotient there. The latter is finite and
+nonzero. Hence \(a=3\). Twisting gives the archimedean
+type of the partner.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:160}]
+The passage from standard factors to the \emph{complete}
+ramified parameter needs an additional argument.
+At a split prime of \(D/\Q\), restriction to a local
+completion of \(D\) already identifies the full parameter.
+This applies at \(2\), since \(-47\equiv1\pmod8\).
+At an inert prime other than \(47\), the extension is
+unramified and its Weil group has the same inertia.
+Both parameters are therefore unramified; equality of
+their standard polynomials identifies Frobenius.
+
+At \(47\) both restrictions to \(I_D\) are trivial.
+The remaining inertia quotient is \(C_2\), central in
+the Weil quotient because its automorphism group is
+trivial. Both parameters are determined by the two
+Frobenius multisets on the inertia eigenspaces \(V^+\)
+and \(V^-\). The untwisted standard factor records
+\(V^+\). The factor twisted by \(\eta\) records \(V^-\),
+after removal of the known twisting scalar.
+Lemma~\ref{lem:standard} identifies both multisets.
+This proves complete local equality at \(47\), including
+zero monodromy; infinity was handled in the lemma.
+
+Each \(W_j\) now has a strong cuspidal realization, and
+its twist realizes \(W_j\otimes\eta\).
+The other irreducibles factor through \(D_5\): its two
+linear characters and its two degree-two dihedral
+representations. Class field theory and strong cyclic
+induction from \(D/\Q\) realize them.
+Strong multiplicity one gives uniqueness, and the finite
+local parameters imply temperedness. Direct sums have
+the corresponding isobaric realizations.
+\end{proof}
+
+\begin{remark}[A remaining spin ambiguity]
+The proof does not construct the four-dimensional \(R\)
+over \(\Q\). Distinct spin spectra on another inert class
+can have the same squares and the same five-dimensional
+orthogonal image. The result concerns the stated
+\(\GL_5\) realizations; it is not a descent theorem through
+an arbitrary central kernel or an all-place assertion
+for a symplectic automorphic packet.
+\end{remark}
+% Private mathematical audit fragment. Original project files remain unchanged.
+% Intended to be included in an amsthm manuscript; citation keys are listed below.
+% Scope: a consequence of Wang's recent preprint, not global functoriality.
+
+\section{A quartic consequence of Wang's alternating-group constructions}
+\label{sec:quartic}
+
+This section gives an explicit deduction for $S_4$-quartic extensions from
+the $A_4$-quartic constructions in Wang's preprint
+\cite[Propositions~3.2 and~3.7]{Wang2026}, version~2, dated 31 October 2026.
+Those propositions are inputs, not results of this note.  The deduction uses
+the quadratic-descent and comparison-field method of Tunnell
+\cite{Tunnell1981}; the additional
+point is to make the simultaneous global twist and the comparison at every
+ramified place explicit.  We make no claim that the underlying method is new,
+and no priority claim for the resulting quartic statement.
+
+Throughout, all fields are number fields.  Local reciprocity and local
+Langlands are normalized compatibly with normalized parabolic induction.
+For a nonarchimedean field $k$, write
+$\mathcal L_k=W_k\times\mathrm{SL}_2(\mathrm C)$ for the Weil--Deligne
+parameter convention; for an archimedean field write $\mathcal L_k=W_k$.
+Parameters are Frobenius-semisimple, and the $\mathrm{SL}_2$ factor is
+retained under restriction.  Thus an equality of parameters below includes
+the monodromy operator.  For a representation $\pi$ of
+$\mathrm{GL}_n(\mathrm A_F)$ write $\phi_{\pi_v}=\operatorname{rec}_v(\pi_v)$.
+An isobaric sum is denoted by $\boxplus$.
+
+\begin{theorem}[Quartic transfers, using Wang's preprint]
+\label{thm:quartic}
+Let $E/F$ be a quartic field extension.  Using the two propositions of
+\cite{Wang2026} specified above, the following representations exist.
+\begin{enumerate}
+\item For every Hecke quasicharacter $\chi$ of $E$, an isobaric
+automorphic representation $\operatorname{AI}_{E/F}(\chi)$ of
+$\mathrm{GL}_4(\mathrm A_F)$ such that, for every place $v$ of $F$,
+\[
+ \operatorname{rec}_v\bigl(\operatorname{AI}_{E/F}(\chi)_v\bigr)
+ \simeq
+ \bigoplus_{w\mid v}\operatorname{Ind}_{W_{E_w}}^{W_{F_v}}\chi_w.
+ \tag{Q1}\label{eq:q-ai}
+\]
+Here the finite-place parameters on the right have zero monodromy.
+The representation is cuspidal if the global Weil induction
+$\operatorname{Ind}_{W_E}^{W_F}\chi$ is irreducible.
+\item For $n=2,3$ and every cuspidal automorphic representation $\pi$ of
+$\mathrm{GL}_n(\mathrm A_F)$, an isobaric automorphic representation
+$\operatorname{BC}_{E/F}(\pi)$ of $\mathrm{GL}_n(\mathrm A_E)$ such that
+\[
+ \operatorname{rec}_w\bigl(\operatorname{BC}_{E/F}(\pi)_w\bigr)
+ \simeq \phi_{\pi_v}|_{\mathcal L_{E_w}}
+ \qquad(w\mid v).
+ \tag{Q2}\label{eq:q-bc}
+\]
+The construction extends to isobaric sums whose cuspidal constituents
+have ranks at most three, by applying it to those constituents.
+\end{enumerate}
+This theorem does not assert base change in arbitrary rank or functoriality
+for arbitrary reductive groups and $L$-homomorphisms.
+\end{theorem}
+
+\subsection{Established inputs and the all-place converse theorems}
+
+We use prime cyclic base change and automorphic induction, including
+descent and the cuspidal fiber theorem
+\cite[Chapter~III, Theorems~3.1, 4.2, 5.1 and Section~6]{AC1989}.
+Their local operations are restriction and induction of full
+Weil--Deligne parameters.  For the local compatibility see
+\cite[Lemma~VII.2.6]{HT2001}, together with the classification by
+generalized Steinberg representations.  In the available 1999 preprint
+of Harris--Taylor, the corresponding semisimple compatibilities are in
+Lemmas~12.5--12.7, and the extension to full Weil--Deligne parameters is
+defined immediately before Theorem~12.20.  Wang records precisely the
+strong cyclic input in his Section~2.2.
+
+Two consequences used repeatedly are these.  A prime cyclic extension of
+degree $\ell$ can make a cuspidal representation of $\mathrm{GL}_n$
+noncuspidal only when $\ell\mid n$.  Also, if two cuspidal representations
+over $F$ have the same cuspidal base change to a quadratic extension $K$,
+then they differ by $1$ or the quadratic Hecke character $\eta_{K/F}$.
+These statements are only used in their cyclic setting.
+
+For the analytic constructions we use complete, not partial,
+$L$-functions.  We call a twisted complete $L$-function \emph{nice} when it
+and its contragredient are entire, bounded in every vertical strip of
+finite width, and satisfy the functional equation with the specified
+local epsilon factors.  The converse theorems we require have no omitted
+places:
+\begin{enumerate}
+\item For $n=2$, the Jacquet--Langlands theorem
+\cite[Theorem~11.3]{JL1970} uses all Hecke-character twists and returns the
+specified restricted tensor product itself as a cuspidal representation.
+Its hypotheses include infinite-dimensional local representations,
+automorphic central character, and a uniform polynomial bound on the
+unramified parameters.
+\item For $n=3$, the theorem of Jacquet--Piatetski-Shapiro--Shalika
+\cite[Theorem~13.6]{JPS1979II} uses all Hecke-character twists and again
+returns the specified representation itself as cuspidal.
+\item For $n=4$, \cite[Theorem~1]{CPS1996} uses all cuspidal twists of
+ranks $1$ and $2$.  Its hypotheses are a generic irreducible admissible
+representation, automorphic central character, absolute convergence in
+a right half-plane, and niceness of the twists.  Its conclusion is that
+the given representation itself is cuspidal automorphic.
+\end{enumerate}
+The $n-2$ formulation for $n\geq3$ is also stated in
+\cite[Theorem~1, with $S=\varnothing$]{CPS2002} and
+\cite[Theorem~3.3]{Cogdell2014}.  Choosing $S=\varnothing$ is essential:
+we do not use a theorem giving agreement only outside a finite set and
+then infer agreement at the omitted places.  Cuspidality is part of the
+versions just stated, not a supplementary weak-to-strong inference.
+
+We use the usual analytic properties of complete standard and
+Rankin--Selberg functions, including their versions for isobaric sums.
+For unitary cuspidal factors, a pole of a Rankin--Selberg product is
+possible only for equal ranks and contragredient factors up to a unitary
+norm twist.  The possible pole is consequently not restricted to $s=1$
+when arbitrary unitary norm twists are permitted.  Our exclusions below
+exclude all such twists.  Once excluded, both the function and its dual
+are entire and bounded in vertical strips.
+
+The local Langlands correspondence for general linear groups identifies
+the local Rankin--Selberg factors with tensor-product factors of
+Weil--Deligne representations.  Under induction from $E_w/F_v$, epsilon
+factors acquire the Langlands induction factor
+$\lambda(E_w/F_v,\psi_v)^r$ in rank $r$.  With
+$\psi_w=\psi_v\circ\operatorname{Tr}_{E_w/F_v}$, the global product of
+these lambda factors is $1$.  This is the global product formula for
+induction, and ensures that the functional equations below have exactly
+the factors required by the converse theorem.
+
+\begin{lemma}[Low-rank local genericity]
+\label{lem:q-generic}
+Let $k'/k$ be a finite extension of local fields of characteristic zero,
+and let $\pi$ be unitary and generic on $\mathrm{GL}_n(k)$, $n=2,3$.
+The representation with parameter
+$\phi_\pi|_{\mathcal L_{k'}}$ is unitary and generic.  A bounded Weil
+parameter with zero monodromy has a tempered generic correspondent in
+any rank.
+\end{lemma}
+\begin{proof}
+The last assertion is the tempered local Langlands correspondence for
+general linear groups.  In ranks $2$ and $3$, the generic unitary
+classification says that a parameter is either tempered or contains the
+single complementary pair
+\[
+ (\xi|\cdot|^a)\oplus(\xi|\cdot|^{-a}),\qquad
+ \xi\text{ unitary},\quad 0<a<\tfrac12,
+\]
+with an additional unitary character when $n=3$.  This formulation
+includes tempered generalized Steinberg factors in the first case.
+Restriction preserves temperedness, and in the second case replaces
+$\xi$ by its norm pullback while preserving $a$.  The resulting
+complementary series and its unitary-character induction remain
+irreducible and generic.  The same classification holds over
+$\mathrm R$ and $\mathrm C$; the archimedean rank-three parameter list is
+given explicitly in \cite[Section~10, p.~221]{JPS1979II}.
+For the general classification underlying the finite-place assertion
+see \cite{Tadic1986}, and for archimedean fields see \cite{Vogan1986}.
+\end{proof}
+
+The central characters of all proposed restrictions are norm pullbacks;
+the determinants of global Weil inductions are global Weil characters,
+and hence Hecke characters.  Thus the central-character hypotheses of
+the converse theorems hold.  For the unitary local restrictions of
+ranks $2$ and $3$, the unramified Satake exponents have absolute real part
+at most $1/2$, so the required right-half-plane convergence and the
+Jacquet--Langlands polynomial bound hold.  For inductions of unitary
+characters all unramified eigenvalues have absolute value $1$.
+
+It suffices in the analytic checks to discuss unitary twists.
+Every cuspidal twisting representation has the form
+$\sigma_0|\det|^t$ with $\sigma_0$ unitary; replacing it by this
+expression translates $s$ to $s+t$ in both complete functions and
+their functional equations. Entireness and boundedness in finite
+vertical strips are preserved. Likewise, norm twisting gives
+\begin{align*}
+ \operatorname{AI}_{E/F}(\chi_0|\cdot|_E^t)
+   &=\operatorname{AI}_{E/F}(\chi_0)|\det|_F^t,\\
+ \operatorname{BC}_{E/F}(\pi_0|\det|_F^t)
+   &=\operatorname{BC}_{E/F}(\pi_0)|\det|_E^t.
+\end{align*}
+These identities follow locally from restriction and the projection
+formula. They justify the full quasicharacter and twisting scope.
+
+\subsection{The cubic input, including the exceptional case}
+
+\begin{lemma}[Strong cubic operations]
+\label{lem:q-cubic}
+For every cubic field extension $L/k$, strong character induction
+to $\mathrm{GL}_3(\mathrm A_k)$ and strong base change for cuspidal
+$\mathrm{GL}_2(\mathrm A_k)$ exist, with the local operations of
+\eqref{eq:q-ai} and \eqref{eq:q-bc} in the appropriate ranks.
+\end{lemma}
+\begin{proof}
+We give the converse-theorem deduction so that an almost-everywhere
+statement of cubic base change is not being used as an all-place input.
+First let $\mu$ be a unitary Hecke character of $L$ and set
+$I=\operatorname{Ind}_{W_L}^{W_k}\mu$.  If $I$ is irreducible, choose its
+local correspondents at every place.  These are tempered and generic.
+For a Hecke character $\alpha$ of $k$, the tensor projection formula and
+induction of local factors give
+\[
+ \Lambda_k(s,I\otimes\alpha)
+ =\Lambda_L(s,\mu\alpha_L),\qquad
+ \alpha_L=\alpha\circ N_{L/k}.
+\]
+The right side can have a pole only if
+$\mu\alpha_L=|\cdot|^t$ for some complex $t$.  This would say that
+$\mu$ extends to $W_k$, so Frobenius reciprocity would give a
+one-dimensional constituent of $I$, a contradiction.  The complete
+Hecke functions and their duals therefore supply every analytic
+hypothesis of the all-place $\mathrm{GL}_3$ converse theorem.  We obtain
+a cuspidal realization of $I$ with all the specified local parameters.
+
+If $I$ is reducible, its dimension $3$ guarantees a one-dimensional
+constituent $\alpha$.  Frobenius reciprocity gives $\mu=\alpha_L$, and
+\[
+ I=\alpha\otimes\operatorname{Ind}_{W_L}^{W_k}1.
+\]
+For a cyclic cubic extension the permutation representation is a sum
+of three characters.  For an $S_3$ closure it is
+$1\oplus\operatorname{Std}_2(S_3)$.  The standard two-dimensional
+representation is induced from a nontrivial character of $C_3$ across
+the quadratic resolvent field.  Strong quadratic induction and isobaric
+summation therefore realize $I$ at every place.  This proves cubic
+character induction in all cases.
+
+Now let $\pi$ be a unitary cusp on $\mathrm{GL}_2(\mathrm A_k)$, and
+at every place of $L$ take the local restriction of $\phi_{\pi_v}$.
+Lemma~\ref{lem:q-generic} verifies the local genericity hypothesis.
+For every unitary Hecke character $\mu$ of $L$, the complete twisted
+function of this proposed base change is
+\[
+ \Lambda_k\bigl(s,\pi\times\operatorname{AI}_{L/k}(\mu)\bigr).
+ \tag{Q3}\label{eq:q-cubic-rs}
+\]
+If every function \eqref{eq:q-cubic-rs} and its dual is entire, the
+Rankin--Selberg functional equations, boundedness, and the lambda-factor
+product formula give the all-place Jacquet--Langlands converse theorem.
+
+Otherwise a rank-two cuspidal constituent of one of the cubic inductions
+must be a contragredient norm twist of $\pi$.  The preceding explicit
+decomposition shows that this is possible only for an $S_3$ closure,
+and that $\pi$ is a Hecke twist of the strongly automorphic
+$\operatorname{Std}_2(S_3)$.  On the cubic point stabilizer $C_2$,
+\[
+ \operatorname{Std}_2(S_3)|_{C_2}=1\oplus\operatorname{sgn}_{C_2}.
+\]
+The required base change is thus the corresponding isobaric sum of two
+Hecke characters, with equality of parameters at every place.  This
+also treats possible poles at shifted values of $s$.  General
+quasicharacters and essentially unitary cusps are obtained by norm
+twisting.  The lemma is a reconstruction of the established cubic
+method, not a new cubic transfer theorem.
+\end{proof}
+
+\subsection{A local comparison lemma}
+
+\begin{lemma}[Parameters detected over covering subfields]
+\label{lem:q-cover}
+Let $M/E$ be finite Galois with group $H$, and let $E_i=M^{J_i}$.
+Suppose that every element of $H$ is conjugate to an element of some
+$J_i$.  Fix a place $w$ of $E$.  If two semisimple parameters on
+$\mathcal L_{E_w}$ become isomorphic over every completion of every
+$E_i$ above $w$, then they are isomorphic over $E_w$.
+\end{lemma}
+\begin{proof}
+Choose a place of $M$ above $w$, with decomposition group
+$\Delta\subset H$.  Completions of $E_i$ above $w$ correspond to the
+double cosets $\Delta\backslash H/J_i$.  Their local Weil groups,
+embedded in $W_{E_w}$, are the preimages of
+$\Delta\cap hJ_i h^{-1}$, up to conjugacy.  Given $g\in W_{E_w}$,
+the image of $g$ in $\Delta$ belongs to $hJ_i h^{-1}$ for a suitable
+$i,h$, by the hypothesis.  Equality over the corresponding completion
+therefore gives equality of the two traces at $g$.  At a finite place
+the same argument applies to $(g,a)$ for every
+$a\in\mathrm{SL}_2(\mathrm C)$, since restriction does not change that
+factor.  Equality of characters of semisimple complex representations
+implies isomorphism.  This proves the assertion also at ramified and
+archimedean places.  No completion is required to have degree one.
+\end{proof}
+
+\subsection{Strong quartic base change in rank two}
+
+Suppose now that $M/F$ is Galois with group $S_4$.  Let $H\simeq S_3$
+be a point stabilizer, and put
+\[
+ E=M^H,\quad D=M^{A_4},\quad K=ED=M^{C_3}.
+\]
+Choose a Sylow $2$-subgroup $P\simeq D_8$ and put
+\[
+ C=M^P,\qquad B=EC=M^{H\cap P}.
+\]
+The group $P$ is transitive on four letters, so $H\cap P$ has order $2$
+and is generated by a transposition.  Consequently:
+\begin{itemize}
+\item $D/F$ and $K/E$ are quadratic; $K/D$ is an $A_4$-quartic extension;
+\item $C/F$ and $B/E$ are nonnormal cubic extensions;
+\item $B/C$ is a tower of two quadratic extensions, because a reflection
+subgroup of $D_8$ is contained in a Klein four subgroup;
+\item $M/B$ is quadratic, $M/K$ is cyclic cubic, $KB=M$, and $K\cap B=E$.
+\end{itemize}
+
+First assume that the cyclic-tower base change $\pi_M$ of a unitary
+cuspidal $\pi$ on $\mathrm{GL}_2(\mathrm A_F)$ remains cuspidal.
+Construct $\pi_K$ by base change along $F\subset D\subset K$, using
+Wang's Proposition~3.7 for the second step.  Construct $\pi_B$ along
+$F\subset C\subset B$, using Lemma~\ref{lem:q-cubic} and two quadratic
+steps.  Both have exactly the expected local restrictions.  Further
+cyclic base change to $M$ gives $\pi_M$ in each case, by transitivity of
+local restriction and strong multiplicity one.  Thus $\pi_K$ and
+$\pi_B$ are cuspidal: the base change of a noncuspidal isobaric sum
+cannot merge its positive-rank summands into a cusp.
+
+The representation $\pi_K$ is invariant under $\operatorname{Gal}(K/E)$.
+Indeed, its prescribed local parameters come from $F$, so its Galois
+conjugate has the same unramified parameters, and strong multiplicity
+one applies.  Quadratic descent gives a cuspidal representation $\tau$
+over $E$ with
+\[
+ \operatorname{BC}_{K/E}\tau=\pi_K.
+\]
+The descent $\tau$ is unitary: a nonzero real norm exponent in
+its central character would remain nonzero after base change,
+whereas $\pi_K$ is unitary.
+The cubic base change $\operatorname{BC}_{B/E}\tau$ exists by
+Lemma~\ref{lem:q-cubic}.  Its quadratic base change to $M$ is $\pi_M$,
+so it is cuspidal.  It and $\pi_B$ have the same cuspidal quadratic base
+change.  The quadratic fiber theorem therefore gives an $a\in\{0,1\}$
+such that
+\[
+ \operatorname{BC}_{B/E}\tau=\pi_B\otimes\eta_{M/B}^{\,a}.
+\]
+Because $KB=M$, the norm pullback of $\eta_{K/E}$ to $B$ is
+$\eta_{M/B}$.  Replace $\tau$ by
+$\tau\otimes\eta_{K/E}^{\,a}$.  This corrects the base change to $B$
+and leaves the base change to $K$ unchanged.  The crucial point is that
+one global Hecke character corrects all places simultaneously.
+
+For any place $w$ of $E$, compare
+$\operatorname{rec}_w(\tau_w)$ with the desired restriction
+$\phi_{\pi_v}|_{\mathcal L_{E_w}}$.  Their restrictions agree over all
+completions of both $K$ and $B$.  In $H=S_3$, every element lies in
+$C_3$ or in a conjugate of $C_2$.  Lemma~\ref{lem:q-cover} proves the
+required parameter equality at $w$, including the monodromy.  This
+constructs strong quartic base change under the initial cuspidality
+assumption.
+
+We now remove that assumption.  By the Kim--Shahidi cuspidality theorem
+\cite[Theorem~3.3.7 and Proposition~3.3.8]{KS2002},
+$\operatorname{Sym}^4\pi$ is cuspidal on
+$\mathrm{GL}_5$ unless $\pi$ is solvable polyhedral (dihedral,
+tetrahedral, or octahedral).  The composition factors of $S_4$ have
+orders $2$ and $3$.  Neither divides $5$, so prime cyclic base change
+preserves cuspidality of $\operatorname{Sym}^4\pi$ along a composition
+tower from $F$ to $M$.  If $\pi_M$ were a sum of two Hecke characters,
+the good parameters of this cuspidal rank-five base change would be
+those of a sum of five Hecke characters, by the elementary identity for
+the fourth symmetric power of a sum of two lines.  Isobaric strong
+multiplicity one gives a contradiction.  Thus every non-solvable-
+polyhedral $\pi$ satisfies the preceding cuspidality assumption.  This
+argument uses only the good-place compatibility of the symmetric fourth
+power.
+
+For solvable-polyhedral $\pi$, use its actual two-dimensional global
+Weil representation; see \cite[Introduction, p.~2]{Ramakrishnan2015}.
+In the dihedral case this is an induction of a Hecke character
+from a quadratic extension,
+and strong cyclic automorphic induction supplies all local parameters.
+In the finite tetrahedral or octahedral projective cases, Tate's scalar
+lifting theorem (see \cite[Theorem~2.1.1 and the introduction]{Patrikis2016})
+gives an Artin representation with the same projective
+parameter, and the original Weil representation differs by a Hecke
+character.  Langlands--Tunnell supplies the automorphic Artin form, and
+\cite[Proposition~1.5]{MR2015} supplies its all-place compatibility.
+Twisting preserves that compatibility.  Restricting the actual Weil
+representation to $W_E$ gives either two characters, a dihedral
+representation, or a representation with finite solvable projective
+image.  These same established constructions realize each irreducible
+constituent over $E$, at every place.  This completes strong
+$S_4$-quartic base change for every cuspidal $\mathrm{GL}_2$ source.
+
+\subsection{Strong character induction in degree four}
+
+Let $\chi$ be a unitary Hecke character of the $S_4$-quartic field $E$,
+and put $W=\operatorname{Ind}_{W_E}^{W_F}\chi$.  At every $F$-place take
+the local $\mathrm{GL}_4$ representation corresponding to $W$.
+It is tempered and generic, and has the automorphic central character
+$\det W$.
+
+Suppose first that $W$ is irreducible.  If $\sigma$ is a unitary cusp
+of rank $r=1$ or $2$ over $F$, the strong rank-two base change just
+constructed (or the norm pullback when $r=1$) gives
+\[
+ \Lambda_F(s,W\otimes\sigma)
+   =\Lambda_E\bigl(s,\chi\otimes\operatorname{BC}_{E/F}\sigma\bigr).
+ \tag{Q4}\label{eq:q-quartic-twist}
+\]
+Here the left side means the complete function of the proposed local
+representations.  The equality follows place by place from induction
+and tensor products.  The global epsilon factors agree by the lambda
+product formula.
+
+The only possible poles on the right come from a character constituent
+$\nu$ of $\operatorname{BC}_{E/F}\sigma$ for which
+$\chi\nu=|\cdot|^t$.  If $r=1$, Frobenius reciprocity immediately gives
+a one-dimensional constituent of $W$, a contradiction.  If $r=2$, the
+existence of $\nu$ makes the base change $\sigma_M$ noncuspidal.  The
+symmetric-fourth argument above implies that $\sigma$ is solvable
+polyhedral.  Let $\rho_\sigma$ be its actual global Weil representation,
+with the strong compatibility already justified.  The character
+$\chi^{-1}|\cdot|^t$ then occurs in
+$\rho_\sigma|_{W_E}$.  Equivalently, after taking a dual and a norm
+twist, there is a nonzero $W_E$-map from $\chi$ into the restriction of
+a two-dimensional $W_F$ representation.  Frobenius reciprocity yields
+a nonzero map from the irreducible four-dimensional $W$ into that
+two-dimensional representation, an impossibility.
+
+Every function \eqref{eq:q-quartic-twist} and its dual is consequently
+nice.  Absolute convergence and the central-character and genericity
+hypotheses were checked above.  Theorem~1 of \cite{CPS1996}, with every
+rank-one and rank-two cusp allowed as a twist, now realizes the
+prescribed restricted tensor product itself as a cuspidal representation
+of $\mathrm{GL}_4(\mathrm A_F)$.  In particular every ramified local
+parameter is the required induction.
+
+Suppose next that $W$ is reducible.  On the normal subgroup $W_M$ it is
+the sum of the four conjugates of $\chi|_{W_M}$.  Equality among these
+four characters gives an $S_4$-invariant equivalence relation on four
+letters.  The action is primitive, so either the characters are all
+distinct or they all agree.  In the distinct case their weight spaces
+are four lines permuted transitively by $W_F$.  Any invariant subspace
+is a sum of weight spaces, hence contains all or none; $W$ would be
+irreducible.  In the reducible case, therefore, $W_M$ acts by a single
+scalar character on all of $W$.
+
+If $W$ has a line constituent $\alpha$, Frobenius reciprocity gives
+$\chi=\alpha_E$, and
+\[
+ W\simeq\alpha\otimes\bigl(1\oplus\operatorname{Std}_3(S_4)\bigr).
+ \tag{Q5}\label{eq:q-perm4}
+\]
+The standard three-dimensional representation has a convenient strong
+automorphic construction using only the cubic lemma.  Realize it as
+the sum-zero subspace of $\mathrm C^4$ and, after relabelling, take
+$u=(1,-1,1,-1)$.  The stabilizer in $S_4$ of the line $\mathrm C u$ is
+the Sylow subgroup $P=D_8$ preserving the unordered partition
+$\{\{1,3\},\{2,4\}\}$.  Let $\lambda:P\to\{\pm1\}$ be its action
+on this line.  Frobenius reciprocity gives a nonzero map
+\[
+ \operatorname{Ind}_{P}^{S_4}\lambda
+       \longrightarrow\operatorname{Std}_3(S_4).
+\]
+The target is irreducible and both dimensions are $3$, so this is an
+isomorphism.  The character $\lambda$ gives a Hecke character of the
+cubic resolvent $C=M^P$, and Lemma~\ref{lem:q-cubic} realizes its
+induction with every local parameter.  Twisting and isobaric summation
+now realize \eqref{eq:q-perm4}.
+
+If $W$ has no line constituent, semisimplicity and dimension $4$ force
+the decomposition $W=V_1\oplus V_2$ with $\dim V_i=2$ (allowing
+multiplicity in this notation).  Each $V_i$ is scalar on $W_M$, so its
+projective image is a finite solvable quotient of $S_4$.  The
+two-dimensional Weil constructions used above give a strong cuspidal
+realization of each $V_i$.  Their isobaric sum realizes $W$ at every
+place.  This exhausts reducible induction; it does not replace positive
+induction by a virtual difference of automorphic representations.
+
+The other transitive quartic Galois groups are $C_4,V_4,D_8,A_4$.
+For $C_4,V_4,D_8$ the quartic extension is a tower of two quadratic
+extensions.  For $A_4$ use Wang's Proposition~3.2.  Thus strong quartic
+character induction exists for every quartic field, in precisely the
+sense of \eqref{eq:q-ai}.
+
+\subsection{Strong quartic base change in rank three}
+
+Let $E/F$ be quartic and let $\pi$ be a unitary cusp on
+$\mathrm{GL}_3(\mathrm A_F)$.  Form the local candidate over $E$ by
+restriction of every $\phi_{\pi_v}$.
+Lemma~\ref{lem:q-generic} shows it is generic and unitary at every
+place.  Its central character is $\omega_\pi\circ N_{E/F}$.
+For a unitary Hecke character $\chi$ of $E$, strong quartic induction
+gives the exact identity of complete functions
+\[
+ \Lambda_E(s,\Pi\otimes\chi)
+ =\Lambda_F\bigl(s,\pi\times\operatorname{AI}_{E/F}\chi\bigr),
+ \tag{Q6}\label{eq:q-rank3}
+\]
+including the expected global epsilon factor.
+
+If all these functions and their duals are entire, the all-place
+$\mathrm{GL}_3$ converse theorem applies and returns precisely $\Pi$
+as a cusp.  Suppose instead that one can have a pole.  A cuspidal
+rank-three constituent of $\operatorname{AI}_{E/F}\chi$ must be a
+contragredient norm twist of $\pi$.  In the construction of induction
+given above, cuspidal constituents correspond to irreducible global
+Weil summands of
+$W=\operatorname{Ind}_{W_E}^{W_F}\chi$; in the irreducible case its
+rank is $4$ and causes no pole.  A rank-three constituent forces the
+remaining dimension of $W$ to be a line.  Hence
+$\chi=\alpha_E$ and
+\[
+ W=\alpha\otimes\operatorname{Perm}_4(G),
+\]
+where $G$ is the transitive quartic closure group.  Among the five
+transitive quartic groups, the permutation representation has an
+irreducible constituent of dimension $3$ only for $G=A_4$ or $S_4$.
+In these cases it is the standard constituent $V_3$.
+
+It remains to construct the restriction of this exceptional
+representation.  For $G=A_4$, the standard constituent restricted to
+the point stabilizer $C_3$ is $1\oplus\omega\oplus\omega^2$.
+For $G=S_4$, its restriction to the point stabilizer $S_3$ is
+$1\oplus\operatorname{Std}_2(S_3)$.  The first is a sum of Hecke
+characters, and the second is a character plus a strongly automorphic
+dihedral rank-two representation.  The global representation $\pi$
+is exactly the appropriate Hecke and norm twist of the strong
+automorphic realization of $V_3$, by strong multiplicity one.
+Consequently its desired base change is supplied by these explicit
+restrictions, with every local parameter.  This disposes of all
+possible pole cases and proves rank-three base change.
+
+For the $C_4,V_4,D_8$ cases, one can alternatively use successive
+quadratic base changes; for $A_4$, Wang's Proposition~3.7 directly
+supplies the result.  Norm twists restore nonunitary central
+characters, and isobaric summation proves the final assertion of
+Theorem~\ref{thm:quartic}.
+
+\subsection{Scope, prior work, and source access}
+
+The genuinely additional deduction in this section is the explicit
+$S_4$-quartic comparison from Wang's $A_4$ input and the subsequent
+converse-theorem constructions.  It is not an application of cyclic
+automorphic induction along $E/F$: a point stabilizer $S_3$ is not
+subnormal in $S_4$, and the quartic field has no intermediate field.
+Solvability of the normal closure by itself does not provide the
+required descent with the specified local parameters.  The two-field
+correction is the established Tunnell method, here used for an arbitrary
+rank-two automorphic source after the cuspidality reduction.
+The reducible inductions, cubic lemma, and rank-three converse step are
+standard deductions once the strong rank-two quartic construction is
+available.  They should not be advertised as independent new
+functoriality principles.
+
+The original project argument for the quartic construction and its later
+all-place and cuspidality corrections were accessible in the working
+record.  The full 20-page Wang version~2 was retrieved and its
+Sections~2.2, 2.3, 3, and the opening of Section~4 were read for this
+audit.  The exact statements of Propositions~3.2 and~3.7 and their
+exceptional supports were checked; this is not a claimed independent
+verification of every theorem on which Wang's preprint depends.
+The original Arthur--Clozel book and the Harris--Taylor 1999 preprint
+were also accessible, as were the complete IAS edition of
+Jacquet--Langlands, the cited author surveys of converse theorems,
+Kim--Shahidi's symmetric-power paper, and the two rank-two Weil/Artin
+papers cited above.  The original 1981 five-page note
+\emph{Rel\`evement cubique non normal} was not located in full text.
+Lemma~\ref{lem:q-cubic} reconstructs the needed strong statement from
+the explicitly stated converse theorems, rather than asserting that an
+unread source was checked.
+
+% Tunnell1981: J. B. Tunnell, Artin's conjecture for representations of
+% octahedral type, Bull. Amer. Math. Soc.5(1981),173--175,
+% DOI10.1090/S0273-0979-1981-14936-3.
+% Patrikis2016: Stefan Patrikis, Variations on a theorem of Tate,
+% arXiv:1207.6724, author version4 (31 July2016), Theorem2.1.1.
+% https://people.math.osu.edu/patrikis.1/variationsrevision.pdf
+\section{The character-induction obstruction}
+\label{sec:character-obstruction}\label{sec:character}
+
+This section records an elementary proof of the character obstruction used
+in assessing the icosahedral construction. Its binary-icosahedral conclusion
+is already present in Booker's list of induced characters
+\cite[\S 2, equation (2.10) and the following paragraph]{Booker2006}.
+The argument below also makes explicit the multiplicity comparison when
+the relevant linear character is self-inverse.
+
+\begin{proposition}
+\label{prop:odd-symmetric-multiplicity}
+Let $\Delta$ be a finite group and let $V$ be a two-dimensional complex
+representation with $\det V=1$. For every subgroup $J\leq\Delta$, every
+linear character $\lambda$ of $J$, and every integer $r\geq0$,
+\[
+ \left\langle\operatorname{Ind}_{J}^{\Delta}\lambda,
+                  \operatorname{Sym}^{2r+1}V\right\rangle_{\Delta}
+ \ \geq\
+ \left\langle\operatorname{Ind}_{J}^{\Delta}\lambda,V
+                  \right\rangle_{\Delta}.
+\]
+Here $\langle\, ,\,\rangle_{\Delta}$ is the usual inner product of complex
+characters.
+\end{proposition}
+
+\begin{proof}
+By Frobenius reciprocity it suffices to compare the multiplicity of
+$\lambda$ in the two restrictions to $J$. If $\lambda$ does not occur in
+$V|_J$, the assertion follows from nonnegativity of multiplicities.
+Otherwise, complete reducibility and the determinant condition give
+\[
+ V|_J\simeq\lambda\oplus\lambda^{-1}.
+\]
+Choose eigenvectors $x,y$ for these characters. The two distinct monomials
+$x^{r+1}y^r$ and $x^ry^{r+1}$ in
+$\operatorname{Sym}^{2r+1}(V|_J)$ have characters $\lambda$ and
+$\lambda^{-1}$, respectively. If $\lambda\ne\lambda^{-1}$, its multiplicity
+in $V|_J$ is one, and the first monomial proves the inequality.
+
+If $\lambda=\lambda^{-1}$, its multiplicity in $V|_J$ is two.
+In this case every one of the $2r+2$ monomials has character
+$\lambda^{2r+1}=\lambda$. Consequently
+\[
+ \operatorname{Sym}^{2r+1}(V|_J)
+       \simeq\lambda^{\oplus(2r+2)},
+\]
+and $2r+2\geq2$ proves the remaining case.
+\end{proof}
+
+Let $\mathcal G=2.A_5\simeq\operatorname{SL}_2(\mathrm F_5)$, and let
+$U$ be a faithful two-dimensional complex representation with determinant
+one. Put
+\[
+ S=\operatorname{Sym}^{3}U,\qquad
+ T=\operatorname{Sym}^{5}U.
+\]
+The representations $U,S,T$ are pairwise inequivalent irreducibles of
+dimensions $2,4,6$; their character values and these identifications appear,
+for example, in \cite[\S 5.7, Lemma 5.19]{Getz2017}.
+Taking $r=2$ in Proposition~\ref{prop:odd-symmetric-multiplicity} shows that
+the virtual character $T-U$ pairs nonnegatively with every character
+induced from a linear character. Booker explicitly records this virtual
+character, as well as the analogous characters obtained using the other
+two-dimensional irreducible and the faithful four-dimensional
+irreducible, in the paragraph following his equation (2.10)
+\cite{Booker2006}.
+
+\begin{corollary}
+\label{cor:icosahedral-positive-induction}
+For every positive integer $m$, the character $m(U\oplus S)$ is outside the
+monoid of nonnegative integral sums of characters induced from linear
+characters of subgroups of $\mathcal G$.
+\end{corollary}
+
+\begin{proof}
+For such a sum $P$, Proposition~\ref{prop:odd-symmetric-multiplicity} gives
+$\langle P,T-U\rangle_{\mathcal G}\geq0$. Irreducibility and inequivalence
+of $U,S,T$ give
+\[
+ \langle m(U\oplus S),T-U\rangle_{\mathcal G}=-m.
+\]
+The claimed equality of characters is therefore impossible.
+\end{proof}
+
+The same conclusion allows arbitrary auxiliary number fields.
+Suppose $F$ is a number field and
+$U:\Gamma_F\to\operatorname{SL}_2(\mathrm C)$ has finite image
+isomorphic to $2.A_5$. For finitely many finite extensions $K_i/F$, choose
+finite-order characters $\chi_i$ of $\Gamma_{K_i}$, equivalently
+finite-order Hecke characters by class field theory. There is a finite
+Galois extension $L/F$ containing all the $K_i$ and through whose Galois
+group both $U$ and all the representations
+$\operatorname{Ind}_{\Gamma_{K_i}}^{\Gamma_F}\chi_i$ factor.
+To obtain $L$, intersect the finitely many open normal kernels of these
+representations and also the cores of the subgroups $\Gamma_{K_i}$.
+
+Set $\Delta=\operatorname{Gal}(L/F)$ and
+$J_i=\operatorname{Gal}(L/K_i)$. Each $\chi_i$ factors through $J_i$, and
+Proposition~\ref{prop:odd-symmetric-multiplicity} applies to the inflated
+two-dimensional representation of $\Delta$. Inflation preserves
+irreducibility and inner products of $U,S,T$. Thus, for $a_i\in
+\mathrm Z_{\geq0}$ and $m>0$, an identity
+\[
+ \sum_i a_i\operatorname{Ind}_{\Gamma_{K_i}}^{\Gamma_F}\chi_i
+       =m\bigl(U\oplus\operatorname{Sym}^{3}U\bigr)
+\]
+in the Artin character ring is impossible by the same pairing.
+This is the standard common-finite-quotient use of Frobenius reciprocity;
+Booker's Proposition 2.2 uses the corresponding quotient and inflation
+argument.
+
+The conclusion concerns nonnegative identities of finite-image Artin
+characters. Brauer's theorem permits integral coefficients of both signs,
+so it is compatible with this obstruction. Constructing automorphic
+representations and extracting their actual cuspidal constituents also
+requires additional global input. The inequality alone establishes no
+failure of automorphy for $U$ or $U\oplus S$.
+
+\subsection{Restrictions to proper subgroups}
+
+A stronger version of the binary icosahedral obstruction applies to
+induction of arbitrary genuine representations from proper subgroups.
+This conclusion is already encoded in Booker's induction table
+\cite[\S2, equation (2.10) and the paragraph following it]{Booker2006}:
+the virtual characters $T-U$, $T-U'$ and $T-S$ have nonnegative pairing
+with all the displayed induced characters, including the nonmonomial
+binary tetrahedral rows. We give a restriction proof to make the exact
+scope transparent. No new obstruction is asserted here.
+
+\begin{proposition}\label{prop:proper-subgroup-positivity}
+Let $G=2.A_5\subset\operatorname{SL}_2(\mathrm C)$, let $U$ be its
+natural representation, and put $S=\operatorname{Sym}^3U$ and
+$T=\operatorname{Sym}^5U$. For every proper subgroup $J<G$, both
+$(T-U)|_J$ and $(T-S)|_J$ are genuine characters. Consequently, for
+any genuine finite-dimensional complex representation $W$ of $J$,
+\[
+ \langle\operatorname{Ind}_J^G W,T\rangle_G
+ \geq\langle\operatorname{Ind}_J^G W,U\rangle_G,
+ \qquad
+ \langle\operatorname{Ind}_J^G W,T\rangle_G
+ \geq\langle\operatorname{Ind}_J^G W,S\rangle_G.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $Z=\{1,-1\}$ for the center of $G$. No proper subgroup of $G$
+surjects onto $G/Z=A_5$. Indeed, a subgroup surjecting onto $A_5$ either
+contains $Z$, in which case it is $G$, or would be an embedded copy of
+$A_5$. The latter is impossible: $\operatorname{SL}_2(\mathrm C)$ has
+exactly one element of order two, namely $-I$, whereas $A_5$ has more
+than one. Hence $J$ is contained in the inverse image of a maximal
+subgroup $A_4$, $D_5$, or $S_3$ of $A_5$. These inverse images are the
+binary tetrahedral group $B=2.A_4$ and the dicyclic groups
+$\operatorname{Dic}_5$ and $\operatorname{Dic}_3$.
+
+Let $V=U|_B$, and choose a nontrivial character $\chi$ of
+$B/Q_8\simeq C_3$. The restrictions are
+\[
+ S|_B=V\chi\oplus V\chi^2,\qquad
+ T|_B=V\oplus V\chi\oplus V\chi^2.
+\]
+For completeness, write $t$ for the trace of $V$. On $Q_8$ the trace
+is $2$, $-2$, or $0$, and $\chi=1$. Outside $Q_8$, the trace is $1$
+or $-1$, and $\chi+\chi^2=-1$. The character formulas
+$\operatorname{tr}(\operatorname{Sym}^3V)=t^3-2t$ and
+$\operatorname{tr}(\operatorname{Sym}^5V)=t^5-4t^3+3t$
+prove both displayed decompositions on every element.
+
+Use the presentation
+\[
+ \operatorname{Dic}_m=
+ \langle a,j\mid a^{2m}=1,\ j^2=a^m,\ jaj^{-1}=a^{-1}\rangle,
+ \qquad m\in\{3,5\}.
+\]
+In the natural representation take
+$a=\operatorname{diag}(\zeta_{2m},\zeta_{2m}^{-1})$ and
+$j=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$.
+For odd $k$, let $V_k$ have eigenvalues
+$\zeta_{2m}^{k},\zeta_{2m}^{-k}$ at $a$ and trace zero on
+$j\langle a\rangle$. Here $V_1$ is the natural restriction;
+$V_m=\lambda_+\oplus\lambda_-$, where
+$\lambda_\pm(a)=-1$ and $\lambda_\pm(j)=\pm i$.
+Pairing the opposite weights in each odd symmetric power gives
+\[
+\begin{array}{c|c|c|c}
+ & U & S & T\\ \hline
+\operatorname{Dic}_5 & V_1 & V_1\oplus V_3
+ & V_1\oplus V_3\oplus\lambda_+\oplus\lambda_-\\
+\operatorname{Dic}_3 & V_1 & V_1\oplus\lambda_+\oplus\lambda_-
+ & 2V_1\oplus\lambda_+\oplus\lambda_-
+\end{array}
+\]
+(the weights $5$ and $-5$ equal $-1$ and $1$ modulo $6$).
+Both asserted virtual restrictions are genuine on these three
+subgroups and therefore on every proper subgroup. Frobenius reciprocity
+proves the inequalities.
+\end{proof}
+
+For arithmetic use with higher-rank inducing data, an additional
+restriction is necessary. Suppose $U:\Gamma_F\to G$ is surjective,
+$K_i/F$ are finite extensions, and $W_i$ are finite-image representations
+of $\Gamma_{K_i}$. If the projective image of
+$U(\Gamma_{K_i})$ is a proper subgroup of $A_5$ for every $i$, then
+the preceding proposition, after passage to a common finite quotient,
+implies
+\[
+ \left\langle\operatorname{Ind}_{\Gamma_{K_i}}^{\Gamma_F}W_i,T-U\right\rangle
+ \geq0,
+ \qquad
+ \left\langle\operatorname{Ind}_{\Gamma_{K_i}}^{\Gamma_F}W_i,T-S\right\rangle
+ \geq0.
+\]
+Indeed, the restrictions of $T-U$ and $T-S$ factor through proper
+subgroups of $G$ and are inflated genuine characters. This rules out,
+for example, a nonnegative identity with right side $m(U\oplus S)$
+using only these higher-rank inducing data. The proper-projective-image
+hypothesis cannot be omitted for general $W_i$: when the image is all
+of $G$, one may take $W_i=U|_{\Gamma_{K_i}}$, whose pairing with
+$(T-U)|_{\Gamma_{K_i}}$ is $-1$. The earlier linear-character inequality
+does apply without this extra hypothesis. None of these conclusions
+restricts signed Brauer induction or proves failure of automorphic
+functoriality.
+
+\subsection{The conductor-1951 representation}
+
+Doud and Moore's example \cite[\S2, case 3a; \S4, Table~1]{DoudMoore2006}
+has projective splitting field given by the normal closure of
+\[
+ x^5-x^4-780x^3-1795x^2+3106x+344.
+\]
+Let $V$ be an even two-dimensional Artin representation of conductor
+$p=1951$ associated with this example. Its projective image is $A_5$,
+and the projective inertia group at $p$ has order $5$. In this particular
+case a scalar twist with determinant one really does exist; it is not
+necessary to assume that every $A_5$-projective representation has such
+a twist.
+
+Put $\delta=\det V$. The conductor exponent $a_p(V)=1$ implies that
+$V$ is tamely ramified at $p$ and has a one-dimensional inertia-fixed
+space: indeed $a_p(V)=\dim V-\dim V^{I_p}+\operatorname{Swan}_p(V)$,
+and nontrivial projective inertia makes the first summand positive.
+Consequently
+\[
+ V|_{I_p}\simeq 1\oplus\xi,
+ \qquad \delta|_{I_p}=\xi,
+\]
+where $\xi$ has order $5$, since the projective inertia has order $5$.
+The character $\delta$ is unramified away from $p$, so $\delta^5$ is
+unramified at every finite prime of $\mathrm Q$. A nontrivial finite
+extension of $\mathrm Q$ cannot have discriminant $1$ (Minkowski's
+bound). The field cut out by $\delta^5$ is therefore trivial, and
+$\delta$ has order exactly $5$.
+It follows that
+\[
+ U=V\otimes\delta^2,\qquad \det U=\delta^5=1.
+\]
+The finite image of $U$ in $\operatorname{SL}_2(\mathrm C)$ surjects
+projectively onto $A_5$ and hence is $2.A_5$: a subgroup mapping
+isomorphically onto $A_5$ is excluded by the unique-involution argument
+in the preceding proof. Its inertia eigencharacters are $\xi^2$ and
+$\xi^3$, neither trivial. Thus the determinant-one twist has conductor
+exactly $p^2$, not $p$.
+
+The preceding positive-induction obstruction applies to $U$ and
+$U\oplus\operatorname{Sym}^3U$. It also gives a precise obstruction
+for the original $V$. Twisting any positive sum of induced finite-order
+characters by $\delta^2$ preserves that form, by the projection formula
+for induction. The targets $mV$ and $m(V\oplus\operatorname{Sym}^3V)$
+become, respectively,
+\[
+ mU,\qquad m\bigl(U\oplus(S\otimes\delta)\bigr),
+ \quad S=\operatorname{Sym}^3U,
+\]
+since $V=U\otimes\delta^{-2}$ and $\delta^5=1$.
+On a common finite quotient, $S\otimes\delta$ is an irreducible
+representation of dimension $4$, whereas $U$ and $T$ have dimensions
+$2$ and $6$. Each target therefore pairs with $T-U$ as $-m$.
+Neither target is a nonnegative sum of Artin characters induced from
+linear characters, even over arbitrary auxiliary number fields.
+The analogous assertion for genuine higher-rank inducing data requires
+the proper-projective-image hypothesis stated above. These statements
+are consequences of the already published character obstruction;
+they do not prove Artin automorphy for the conductor-$1951$ example.
+\section*{AI-use disclosure}
+\addcontentsline{toc}{section}{AI-use disclosure}
+OpenAI's ChatGPT was used substantively in preparing this manuscript:
+to recover and organize the prior working record, reconstruct and
+develop mathematical arguments, locate and compare primary sources,
+write and execute exact-arithmetic programs, and draft the exposition
+and \LaTeX. Separate AI review lanes challenged the main constructions
+and local compatibility arguments. The computations reported here were
+actually executed; their finite certificates are included with the manuscript.
+These checks are not formal proof-assistant verification or independent
+human peer review. The byline contains only the two contact identifiers
+specified for this project.
+
+\appendix
+\section{Primary sources and verification}\label{app:access}
+\begin{itemize}
+\item Full texts of Martin's paper and thesis, Wong's paper,
+Calegari's paper, Booker's author preprint, Getz's preprint,
+Doud--Moore's complete author text,
+and Pr\'ekopa's paper were accessible. The precise theorem or
+character-table sections cited in the text were checked.
+The inaccessible Kyoto copy of Booker's published PDF was replaced
+by his complete author preprint and publisher bibliographic record.
+\item The complete Wang version 2 was recovered. Its Sections 2.2,
+2.3 and 3, and its discussion of Tunnell's method in Section 4,
+were read for the inputs used here. Its file SHA-256 is
+\begin{center}\small\ttfamily
+e0706813590a5ea1d91ddacd4e45218f06a9ed6cd4c7612b658deeb8f2ccafd6.
+\end{center}
+The mirror links in the bibliography identify the recovered text.
+This audit does not independently reprove every result on which
+that recent preprint depends.
+\item The complete Arthur--Clozel text, the Harris--Taylor 1999
+preprint, the IAS text of Jacquet--Langlands, and the original
+Jacquet--Piatetski-Shapiro--Shalika \(\GL_3\) II scan were
+accessible. The cited converse theorem and its local hypotheses
+in the last source were checked directly, including the original
+pages 234--235 and 241--242.
+\item The complete relevant statement of the 1996 \(\GL_4\)
+converse theorem was accessible in indexed primary publisher
+text; direct download of that PDF returned an access error.
+The authors' complete ICM account and Cogdell's complete author
+restatement independently supplied the exact no-omitted-place
+version. The 1999 journal PDF was not obtained and is not a
+necessary extra input.
+\item The original 1981 cubic note \emph{Rel\`evement cubique non
+normal} was not located in full text. The original AMS PDF of
+Tunnell's octahedral note was also inaccessible by direct download.
+The cubic statement required here is reconstructed from the
+specified converse theorems, while Wang's text supplies the
+comparison with Tunnell's method. These access limitations have
+not been silently reported as full-source verification.
+\end{itemize}
+
+\section{Exact analytic certificate}
+\label{app:code}
+The first certificate is distributed as \texttt{d10\_theta\_certificate.py}.
+Run it with the command
+\begin{center}\texttt{python3 d10\_theta\_certificate.py}.\end{center}
+It requires only the Python standard library. Its complete execution
+returns \eqref{eq:exact-output} and passes all four strict assertions.
+The source, reproduced without alteration from the recovered
+certificate, has SHA-256
+\begin{center}\small\ttfamily
+536bb5c28ffde9c89288605fd836ce553b46c80854c631ac2ec66fec311becf1.
+\end{center}
+\noindent The complete program accompanying this appendix is \texttt{d10\_theta\_certificate.py}.
+
+\section{Exact arithmetic verification}
+\label{app:arithmetic-code}
+The following additional program verifies the resolvent directly
+from its invariant and checks the polynomial identities used in
+Section~\ref{sec:arithmetic}. Save it as
+\texttt{order160\_arithmetic\_check.py} and run it with Python 3.
+It has no external dependencies. Every asserted equality is over
+the integers or a finite quotient ring. Its successful output
+includes the coefficient list in
+\eqref{eq:order160-resolvent}, all three discriminants \(2209\),
+the pair-product factorization, and the stated reductions modulo
+\(2\), \(4\), and \(47\).
+\noindent The complete program accompanying this appendix is \texttt{order160\_arithmetic\_check.py}.
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\setlength{\parsep}{0pt}
+\bibitem{AC1989}
+J.~Arthur and L.~Clozel,
+\emph{Simple Algebras, Base Change, and the Advanced Theory of the
+Trace Formula}, Annals of Mathematics Studies \textbf{120},
+Princeton University Press, 1989.
+\url{https://www.math.toronto.edu/arthur/pdf/30.pdf}.
+
+\bibitem{Booker2006}
+A.~R.~Booker,
+Artin's conjecture, Turing's method and the Riemann hypothesis,
+\emph{Experimental Mathematics} \textbf{15} (2006), 385--407.
+\url{https://doi.org/10.1080/10586458.2006.10128976}.
+Author preprint: \url{https://arxiv.org/abs/math/0507502}.
+The binary-icosahedral induction table and obstruction are in
+Section~2, equation~(2.10) and its following paragraph.
+
+\bibitem{Calegari2013}
+F.~Calegari, The Artin conjecture for some \(S_5\)-extensions,
+\emph{Mathematische Annalen} \textbf{356} (2013), 191--207.
+\url{https://doi.org/10.1007/s00208-012-0839-4}.
+\url{https://math.uchicago.edu/~fcale/papers/S5.pdf}.
+
+\bibitem{CPS1996}
+J.~W.~Cogdell and I.~I.~Piatetski-Shapiro,
+A converse theorem for \(\GL_4\),
+\emph{Mathematical Research Letters} \textbf{3} (1996), 67--76.
+\url{https://doi.org/10.4310/MRL.1996.v3.n1.a7}.
+Theorem~1 is the all-place rank-four converse theorem.
+
+\bibitem{CPS2002}
+J.~W.~Cogdell and I.~I.~Piatetski-Shapiro,
+Converse theorems, functoriality, and applications to number theory,
+in \emph{Proceedings of the International Congress of Mathematicians,
+Beijing 2002}, vol.~II, 119--128.
+\url{https://arxiv.org/abs/math/0304230}.
+
+\bibitem{Cogdell2014}
+J.~W.~Cogdell, Piatetski-Shapiro's work on converse theorems,
+author manuscript, Theorem~3.3.
+\url{https://people.math.osu.edu/cogdell.1/PSCT-www.pdf}.
+
+\bibitem{Getz2017}
+J.~R.~Getz, An approach to nonsolvable base change and descent,
+arXiv:1701.01766.
+\url{https://arxiv.org/abs/1701.01766}.
+Section~5.7, Lemma~5.19 provides the binary-icosahedral character data.
+
+\bibitem{DoudMoore2006}
+D.~Doud and M.~W.~Moore,
+Even icosahedral Galois representations of prime conductor,
+\emph{Journal of Number Theory} \textbf{118} (2006), 62--70.
+\url{https://doi.org/10.1016/j.jnt.2005.08.008}.
+\url{https://mathdept.byu.edu/~doud/Papers/Icosahedral.pdf}.
+Section~2, case~3a, and Section~4, Table~1.
+
+\bibitem{HT2001}
+M.~Harris and R.~Taylor,
+\emph{The Geometry and Cohomology of Some Simple Shimura Varieties},
+Annals of Mathematics Studies \textbf{151},
+Princeton University Press, 2001.
+Lemma~VII.2.6; the available 1999 preprint is
+\url{https://www.imj-prg.fr/preprints/227.pdf}.
+
+\bibitem{JL1970}
+H.~Jacquet and R.~P.~Langlands,
+\emph{Automorphic Forms on \(\GL(2)\)},
+Lecture Notes in Mathematics \textbf{114}, Springer, 1970.
+Theorem~11.3.
+\url{https://doi.org/10.1007/BFb0058988}.
+\url{https://publications.ias.edu/sites/default/files/automorphic-forms-on-gl2_rpl_9.pdf}.
+
+\bibitem{JPS1979II}
+H.~Jacquet, I.~I.~Piatetski-Shapiro and J.~A.~Shalika,
+Automorphic forms on \(\GL(3)\). II,
+\emph{Annals of Mathematics} \textbf{109} (1979), 213--258.
+Theorem~13.6.
+\url{https://doi.org/10.2307/1971112}.
+\url{https://www.math.columbia.edu/~hj/Automorphic%20forms%20on%20GL(3)%20II.pdf}.
+
+\bibitem{JPSS1983}
+H.~Jacquet, I.~I.~Piatetski-Shapiro and J.~A.~Shalika,
+Rankin--Selberg convolutions,
+\emph{American Journal of Mathematics} \textbf{105} (1983), 367--464.
+\url{https://doi.org/10.2307/2374269}.
+
+\bibitem{Kim2003}
+H.~H.~Kim,
+Functoriality for the exterior square of \(\GL_4\) and the
+symmetric fourth of \(\GL_2\), with appendices by
+D.~Ramakrishnan and by H.~H.~Kim and P.~Sarnak,
+\emph{Journal of the American Mathematical Society}
+\textbf{16} (2003), 139--183.
+\url{https://doi.org/10.1090/S0894-0347-02-00410-1}.
+
+\bibitem{KS2002}
+H.~H.~Kim and F.~Shahidi,
+Cuspidality of symmetric powers with applications,
+\emph{Duke Mathematical Journal} \textbf{112} (2002), 177--197.
+Theorem~3.3.7.
+\url{https://doi.org/10.1215/S0012-9074-02-11215-0}.
+
+\bibitem{Martin2003}
+K.~Martin, A symplectic case of Artin's conjecture,
+\emph{International Mathematics Research Notices}
+\textbf{2003}, no.~9, 483--492.
+\url{https://arxiv.org/abs/math/0301093}.
+
+\bibitem{Martin2004}
+K.~Martin,
+\emph{Four-dimensional Galois Representations of Solvable Type
+and Automorphic Forms}, Ph.D.\ thesis, California Institute
+of Technology, 2004.
+Section~6.2; Appendix~\(\alpha\), with D.~Ramakrishnan,
+Proposition~A.1.
+\url{https://thesis.caltech.edu/2141/1/Thesis.pdf}.
+
+\bibitem{MR2015}
+K.~Martin and D.~Ramakrishnan,
+A comparison of automorphic and Artin \(L\)-series of
+\(\GL(2)\)-type agreeing at degree one primes,
+arXiv:1502.04175, Proposition~1.5.
+\url{https://arxiv.org/abs/1502.04175}.
+
+\bibitem{MathDB}
+MathDB, Global Langlands functoriality conjecture,
+problem 405775, exact target consulted for this project.
+\url{https://mathdb.com/p/405775/global-langlands-functoriality-conjecture}.
+
+\bibitem{Patrikis2016}
+S.~Patrikis, \emph{Variations on a theorem of Tate},
+arXiv:1207.6724; author version~4, 31 July 2016.
+Theorem~2.1.1 and the introduction.
+\url{https://people.math.osu.edu/patrikis.1/variationsrevision.pdf}.
+
+\bibitem{Prekopa1973}
+A.~Pr\'ekopa, On logarithmic concave measures and functions,
+\emph{Acta Scientiarum Mathematicarum (Szeged)}
+\textbf{34} (1973), 335--343.
+Theorem~6.
+\url{https://rutcor.rutgers.edu/Prekopa/pdf/SCIENT2.pdf}.
+
+\bibitem{Ramakrishnan2015}
+D.~Ramakrishnan, Recovering cusp forms on \(\GL(2)\) from
+symmetric cubes, arXiv:1503.08242.
+\url{https://arxiv.org/abs/1503.08242}.
+
+\bibitem{Tadic1986}
+M.~Tadi\'c,
+Classification of unitary representations in irreducible
+representations of general linear group (non-Archimedean case),
+\emph{Annales Scientifiques de l'\'Ecole Normale Sup\'erieure}
+(4) \textbf{19} (1986), 335--382.
+\url{https://doi.org/10.24033/asens.1510}.
+
+\bibitem{Tunnell1981}
+J.~B.~Tunnell, Artin's conjecture for representations of
+octahedral type,
+\emph{Bulletin of the American Mathematical Society}
+(N.S.) \textbf{5} (1981), 173--175.
+\url{https://doi.org/10.1090/S0273-0979-1981-14936-3}.
+
+\bibitem{Vogan1986}
+D.~A.~Vogan, Jr.,
+The unitary dual of \(\GL(n)\) over an archimedean field,
+\emph{Inventiones Mathematicae} \textbf{83} (1986), 449--505.
+\url{https://doi.org/10.1007/BF01394418}.
+\url{https://www.math.utah.edu/~ptrapa/math-library/vogan/vogan-GLn.pdf}.
+
+\bibitem{Wang2026}
+Wang Junwu,
+Strong Artin conjecture for generalized octahedral representations
+in \(\GL_3\), arXiv:2609.38231v2, 31 October 2026.
+Propositions~3.2 and~3.7 are explicit preprint inputs.
+\url{https://arxiv.org/abs/2609.38231v2}.
+Accessible full-text mirrors:
+\url{https://pdfs.assets.alphaxiv.org/2609.38231v2.pdf},
+\url{https://arxiv.cnoctave.top/pdf/2609.38231}.
+
+\bibitem{Wong2018}
+P.-J.~Wong, Applications of group theory to conjectures of
+Artin and Langlands,
+\emph{International Journal of Number Theory}
+\textbf{14} (2018), 881--898.
+Theorem~1.2 and Section~5.4.
+\url{https://doi.org/10.1142/S1793042118500537}.
+\url{https://www-math.nsysu.edu.tw/~pjwong/stuff/Artin-Langlands.pdf}.
+\end{thebibliography}
+\end{document}
